@@ -379,7 +379,7 @@ function size(){c.width=c.offsetWidth;c.height=c.offsetHeight;cols=Math.floor(c.
 size();addEventListener('resize',size);
 setInterval(function(){x.fillStyle='rgba(7,11,20,.18)';x.fillRect(0,0,c.width,c.height);x.font='14px "JetBrains Mono",monospace';
 for(var i=0;i<cols;i++){x.fillStyle=i%7===0?'#E879F9':'#22D3EE';x.fillText(chars[Math.floor(Math.random()*chars.length)],i*18,drops[i]*18);
-if(drops[i]*18>c.height&&Math.random()>.976)drops[i]=0;drops[i]+=1+Math.min(3,Math.abs(window.scrollY-(window._ly||0))/60);window._ly=window.scrollY;}},66);}
+if(drops[i]*18<0&&Math.random()>.976)drops[i]=c.height/18;drops[i]-=.55+Math.min(3,Math.abs(window.scrollY-(window._ly||0))/50);window._ly=window.scrollY;}},66);}
 </script>
 <script>
 (function(){var bg=document.getElementById('bgphoto');if(!bg||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
