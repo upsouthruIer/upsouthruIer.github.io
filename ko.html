@@ -235,7 +235,7 @@ h1 .a,h2,.name{text-shadow:2px 0 rgba(232,121,249,.35),-2px 0 rgba(34,211,238,.3
 .termbody{padding:1rem;font-size:.92rem;min-height:7.2em;box-sizing:border-box}.prompt{color:#E879F9}.cursor{color:#22D3EE;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 #tout{color:#9FB6C9;white-space:pre-wrap;margin:.6rem 0 0;font-family:inherit}
-.termreplay{background:none;border:0;border-top:1px solid #1E3A4C;color:#22D3EE;font-family:inherit;padding:.5rem .8rem;cursor:pointer;width:100%;text-align:left}
+.term다시 재생{background:none;border:0;border-top:1px solid #1E3A4C;color:#22D3EE;font-family:inherit;padding:.5rem .8rem;cursor:pointer;width:100%;text-align:left}
 
 .tl .r{line-height:1.65}.tl .sub{display:block;margin-top:.25rem;color:#B9C9DA}
 
@@ -632,7 +632,7 @@ section{scroll-margin-top:160px}
     <h2>연구 관심사</h2>
     <div class="termbox" id="termbox"><div class="termbar"><span></span><span></span><span></span><em>seungsoo@stonybrook: ~/interests</em></div><div class="termbody"><div><span class="prompt">$</span> <span id="tcmd"></span><span class="cursor" id="tcursor"></span></div><pre id="tout">quantum-algorithms --mean-estimation
 algorithm-design --complexity
-numerical-methods --scientific-computing</pre></div><button class="termreplay" id="treplay" type="button">↻ replay</button></div>
+numerical-methods --scientific-computing</pre></div><button class="term다시 재생" id="t다시 재생" type="button">↻ 다시 재생</button></div>
 
   </div>
   <div class="plot">
@@ -723,7 +723,7 @@ function play(){clearInterval(timer);c.textContent='';o.textContent='';c.after(c
 timer=setInterval(function(){if(i<cmd.length){c.textContent+=cmd[i++];return}
 cur.remove();o.after(cur);if(li<lines.length){if(ch<lines[li].length){o.textContent+=lines[li][ch++]}else{o.textContent+='\n';li++;ch=0}return}
 clearInterval(timer)},38)}
-document.getElementById('treplay').addEventListener('click',function(){document.querySelectorAll('.termbody pre').forEach(function(e){if(e.id!=='tout')e.textContent=''});var i=document.querySelector('.term-input');if(i)i.value='';window._msgStep=0;var l=document.querySelector('.term-line');if(l)l.style.display='none';var c=document.getElementById('tcursor');if(c)c.style.display='';play();setTimeout(function(){if(l){l.style.display='';var i=document.querySelector('.term-input');if(i)i.focus()}if(c)c.style.display='none'},4700);});
+document.getElementById('t다시 재생').addEventListener('click',function(){document.querySelectorAll('.termbody pre').forEach(function(e){if(e.id!=='tout')e.textContent=''});var i=document.querySelector('.term-input');if(i)i.value='';window._msgStep=0;var l=document.querySelector('.term-line');if(l)l.style.display='none';var c=document.getElementById('tcursor');if(c)c.style.display='';play();setTimeout(function(){if(l){l.style.display='';var i=document.querySelector('.term-input');if(i)i.focus()}if(c)c.style.display='none'},4700);});
 if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
 new IntersectionObserver(function(e){if(e[0].isIntersecting&&!started){started=true;play()}},{threshold:.4}).observe(document.getElementById('termbox'))}
 else{c.textContent=cmd}})();</script>
@@ -734,7 +734,7 @@ function wire(box,barSel){
  var dots=bar.querySelectorAll('span,i');
  dots.forEach(function(d,i){d.classList.add('winbtn');d.title=['close','minimize','maximize'][i]||'';
   d.addEventListener('click',function(){
-   if(i===0){box.classList.remove('maximized','minimized');box.style.display='none';var r=document.createElement('button');r.textContent='$ reopen terminal';r.className='termreplay';r.onclick=function(){box.style.display='';box.classList.remove('maximized','minimized');r.remove()};box.after(r)}
+   if(i===0){box.classList.remove('maximized','minimized');box.style.display='none';var r=document.createElement('button');r.textContent='$ reopen terminal';r.className='term다시 재생';r.onclick=function(){box.style.display='';box.classList.remove('maximized','minimized');r.remove()};box.after(r)}
    else if(i===1){box.classList.remove('maximized');box.classList.toggle('minimized')}
    else{box.classList.remove('minimized');box.classList.toggle('maximized')}
   })});
@@ -748,7 +748,7 @@ if(body){
  line.innerHTML='<span class="prompt">$</span> '; line.style.display='none'; new IntersectionObserver(function(e){if(e[0].isIntersecting){setTimeout(function(){line.style.display='';inp.focus({preventScroll:true});var c=document.getElementById('tcursor');if(c)c.style.display='none'},4700)}},{threshold:.4}).observe(body);
  var inp=document.createElement('input'); inp.className='term-input'; inp.placeholder=''; inp.setAttribute('aria-label','terminal input');
  line.appendChild(inp);var blk=document.createElement('span');blk.style.cssText='display:inline-block;width:.55em;height:1.05em;background:#22D3EE;vertical-align:-.15em;animation:blink 1s steps(1) infinite;margin-left:-60%;pointer-events:none';line.appendChild(blk);inp.addEventListener('input',function(){var w=0;for(var ch of inp.value)w+=ch.charCodeAt(0)>127?1.0:0.62;blk.style.transform='translateX('+w+'em)';blk.style.marginLeft='-60%'});
- var out=document.createElement('pre'); out.id='tuser'; out.style.cssText='color:#9FB6C9;white-space:pre-wrap;margin:.4rem 0 0;font-family:inherit'; body.addEventListener('click',function(){inp.focus({preventScroll:true})});body.appendChild(out); body.appendChild(line); var hint=document.createElement('div'); hint.textContent='click here to interact, then type help and press Enter'; hint.style.cssText='padding:.45rem 1rem;font-size:.72em;color:#64748B;border-top:1px solid rgba(148,163,184,.15)'; body.parentNode.insertBefore(hint,body.nextSibling);
+ var out=document.createElement('pre'); out.id='tuser'; out.style.cssText='color:#9FB6C9;white-space:pre-wrap;margin:.4rem 0 0;font-family:inherit'; body.addEventListener('click',function(){inp.focus({preventScroll:true})});body.appendChild(out); body.appendChild(line); var hint=document.createElement('div'); hint.textContent='여기를 클릭해 상호작용하고, help를 입력한 뒤 Enter를 누르세요'; hint.style.cssText='padding:.45rem 1rem;font-size:.72em;color:#64748B;border-top:1px solid rgba(148,163,184,.15)'; body.parentNode.insertBefore(hint,body.nextSibling);
  inp.addEventListener('keydown',function(e){
   if(e.key!=='Enter')return;
   inp.dataset.raw=inp.value.trim(); var v=inp.value.trim().toLowerCase(); inp.value='';blk.style.transform='translateX(0)';
