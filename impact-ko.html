@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>성과 — 한승수</title>
+<meta name="description" content="충남대학교 머신러닝 기반 원자 단위 시뮬레이션 워크플로우 재설계의 성과: 데이터 생성 효율 15배 향상과 이후의 확산.">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700;900&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+body{font-family:"Titillium Web","Noto Sans KR","Segoe UI",system-ui,sans-serif;max-width:64rem;margin:0 auto;padding:3rem 1.25rem;color:#15151E;line-height:1.65}
+h1{font-size:clamp(2rem,5vw,3rem);text-transform:uppercase;border-left:8px solid #E10600;padding-left:1rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(13.5rem,1fr));gap:1.25rem;margin-top:2rem}
+.tile{background:#F3F3F5;border-top:5px solid #E10600;padding:1.1rem}.tile h2{font-size:1.1rem;text-transform:uppercase;margin:.2rem 0 .5rem}.tile p{color:#5A5A66;margin:0}
+a{color:#B00500;font-weight:700}
+body{background:#070B14;color:#E6EDF7}.meta{color:#93A4BC}a{color:#22D3EE}h2{border-bottom-color:#22D3EE}.tile{background:#0B1220;border:1px solid #1C2B45;border-top:3px solid #22D3EE}.tile p{color:#93A4BC}h1{border-left-color:#22D3EE}
+h1,h2,h3{font-family:"JetBrains Mono","Noto Sans KR",monospace;letter-spacing:-.02em}
+
+#rain{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;opacity:.28;pointer-events:none}
+body>*{position:relative;z-index:1}
+#crt{position:fixed;inset:0;z-index:60;pointer-events:none;animation:crtflicker 4s infinite;
+ background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px),
+ radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.42) 100%)}
+@keyframes crtflicker{0%,100%{opacity:.92}48%{opacity:.92}50%{opacity:.82}52%{opacity:.92}78%{opacity:.88}80%{opacity:.92}}
+@media(prefers-reduced-motion:reduce){#crt{animation:none}}
+
+ul{list-style:none}ul li{position:relative}ul li::before{content:">";position:absolute;left:-1.15rem;color:#22D3EE;font-family:"JetBrains Mono","Noto Sans KR",monospace;font-weight:700}
+</style>
+<meta property="og:image" content="https://upsouthruier.github.io/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://upsouthruier.github.io/og.png">
+</head>
+<body><canvas id="rain" aria-hidden="true"></canvas><div id="crt" aria-hidden="true"></div>
+<p><a href="ko.html">← 홈으로 돌아가기</a> · <a href="impact.html">English</a></p>
+<h1>성과</h1>
+<p>충남대학교 화학과에서는 머신러닝 기반 원자 단위 시뮬레이션을 위한 학습 데이터 생성이 병목이었습니다. 데이터셋마다 시뮬레이션을 실행하기 전에 수작업 준비를 반복해야 했습니다. 워크플로우를 자동화된 Python 파이프라인으로 재설계해 데이터 생성 효율을 15배 높였습니다. 이 변화는 한 프로젝트에만 머물지 않고 학과가 일하는 방식 전반으로 퍼졌습니다.</p>
+<div class="tiles">
+  <div class="tile"><h2>도입</h2><p>자동화된 워크플로우가 기존의 수작업 데이터 준비 과정을 대체하며 학과의 표준 연구 방식으로 채택됐습니다.</p></div>
+  <div class="tile"><h2>협업</h2><p>공유되고 문서화된 파이프라인이 서로 다른 연구 그룹에 공통 형식과 과정을 제공해, 이전에는 따로 작업하던 그룹 간 협업이 가능해졌습니다.</p></div>
+  <div class="tile"><h2>교육</h2><p>자동화로 새로 들어온 학부 연구원의 진입 장벽이 낮아져, 모든 수작업 단계를 먼저 익히지 않아도 파이프라인을 실행할 수 있게 됐습니다.</p></div>
+  <div class="tile"><h2>교과과정</h2><p>워크플로우의 요소가 실험실 실습 교과과정에 포함돼, 이제 이 방법은 비공식적으로 전해지는 대신 가르쳐지고 있습니다.</p></div>
+</div>
+<script data-goatcounter="https://upsouthruier.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+var c=document.getElementById('rain');
+if(c&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var x=c.getContext('2d'),cols,drops,chars='01';
+function size(){c.width=c.offsetWidth;c.height=c.offsetHeight;cols=Math.floor(c.width/18);drops=Array.from({length:cols},function(){return Math.random()*c.height/18})}
+size();addEventListener('resize',size);
+setInterval(function(){x.fillStyle='rgba(7,11,20,.18)';x.fillRect(0,0,c.width,c.height);x.font='14px "JetBrains Mono",monospace';
+for(var i=0;i<cols;i++){x.fillStyle=i%7===0?'#E879F9':'#22D3EE';x.fillText(chars[Math.floor(Math.random()*chars.length)],i*18,drops[i]*18);
+if(drops[i]*18<0&&Math.random()>.976)drops[i]=c.height/18;drops[i]-=.55+Math.min(3,Math.abs(window.scrollY-(window._ly||0))/50);window._ly=window.scrollY;}},66);}
+</script></body>
+</html>
