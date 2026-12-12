@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seungsoo Han — Terminal Theme Preview</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070B14;--panel:#0B1220;--line:#1C2B45;--cyan:#22D3EE;--mag:#E879F9;--txt:#E6EDF7;--mute:#93A4BC;--mono:"JetBrains Mono",monospace;--sans:"Titillium Web","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:400 1.0625rem/1.65 var(--sans)}
+header{position:sticky;top:0;z-index:5;display:flex;gap:1.5rem;align-items:center;padding:.8rem 1.25rem;background:rgba(7,11,20,.92);border-bottom:1px solid var(--line);font:700 .85rem var(--mono)}
+header .prompt{color:var(--cyan)}header nav{margin-left:auto;display:flex;gap:1.2rem}header a{color:var(--mute);text-decoration:none}header a:hover{color:var(--cyan)}
+.hero{position:relative;overflow:hidden;padding:5rem 1.25rem 4rem}
+#rain{position:absolute;inset:0;opacity:.16;pointer-events:none}
+.in{position:relative;max-width:64rem;margin:0 auto}
+.path{font:700 .85rem var(--mono);color:var(--cyan);margin:0 0 1rem}
+.path .cursor{display:inline-block;width:.55em;height:1em;background:var(--cyan);vertical-align:-.15em;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+h1{margin:0 0 1.5rem}h1 span{display:block}
+h1 .a{font:900 clamp(2.2rem,5.2vw,3.8rem)/1.05 var(--sans)}
+h1 .b{font:600 clamp(1.3rem,2.8vw,2rem)/1.3 var(--sans);margin-top:.9rem;color:var(--mute)}
+h1 .c{font:700 clamp(1.3rem,2.8vw,2rem)/1.3 var(--sans);color:var(--mag)}
+.abs{color:var(--mute);max-width:42rem}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem;font:700 .85rem var(--mono)}
+.btn{padding:.8rem 1.2rem;border:1px solid var(--cyan);color:var(--cyan);text-decoration:none}
+.btn.fill{background:var(--cyan);color:#04202A}.btn:hover{border-color:var(--mag);color:var(--mag)}.btn.fill:hover{background:var(--mag);color:#2A0426}
+.term{background:var(--panel);border:1px solid var(--line);box-shadow:0 0 40px rgba(34,211,238,.12)}
+.term .bar{display:flex;gap:.45rem;align-items:center;padding:.6rem .9rem;border-bottom:1px solid var(--line);font:400 .75rem var(--mono);color:var(--mute)}
+.dot{width:.7rem;height:.7rem;border-radius:50%}
+.term .body{padding:1.5rem}
+.big{font:900 clamp(4.5rem,10vw,7rem)/.95 var(--sans);color:var(--cyan);text-shadow:0 0 24px rgba(34,211,238,.45)}
+.lbl{font:700 .9rem var(--mono);color:var(--mute);margin:.5rem 0 1rem}
+.cmd{font:400 .85rem var(--mono);color:var(--mute);margin:.35rem 0}.cmd b{color:var(--mag);font-weight:700}
+section{padding:3.5rem 1.25rem;border-top:1px solid var(--line)}
+h2{font:900 clamp(1.6rem,3.5vw,2.3rem)/1.1 var(--sans);margin:0 0 1.5rem}
+h2 .path{font-size:.85rem;display:block;margin-bottom:.6rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(13.5rem,1fr));gap:1.25rem}
+.tile{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--cyan);padding:1.1rem}
+.tile:nth-child(even){border-top-color:var(--mag)}
+.tile h3{margin:.2rem 0 .5rem;font:700 1.05rem var(--sans)}.tile p{margin:0;color:var(--mute)}
+.note{font:400 .85rem var(--mono);color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.cursor{animation:none}}
+</style>
+</head>
+<body>
+<header><span><span class="prompt">~/</span>seungsoo-han</span>
+<nav><a href="#">profile</a><a href="#">research</a><a href="#">manuscripts</a><a href="#">cv</a><a href="#">contact</a></nav></header>
+
+<div class="hero"><canvas id="rain"></canvas><div class="in"><div class="grid">
+<div>
+<p class="path">$ whoami <span class="cursor"></span></p>
+<h1><span class="a">Computational workflows for scientific simulation.</span>
+<span class="b">15× improvement in data-generation efficiency.</span>
+<span class="c">Current focus: quantum algorithms for probabilistic computation.</span></h1>
+<p class="abs">Applied Mathematics and Statistics major at Stony Brook University, with a minor in Chemistry. Research experience spans machine-learning-assisted atomistic simulation on HPC systems, portfolio optimization, and three co-authored chemistry manuscripts.</p>
+<div class="btns"><a class="btn fill" href="#">./impact</a><a class="btn" href="#">email</a><a class="btn" href="#">linkedin</a><a class="btn" href="#">cv</a></div>
+</div>
+<div class="term"><div class="bar"><span class="dot" style="background:#F87171"></span><span class="dot" style="background:#FBBF24"></span><span class="dot" style="background:#34D399"></span>&nbsp;workflow — bash</div>
+<div class="body"><div class="big">15×</div>
+<p class="lbl">data-generation efficiency</p>
+<p class="cmd"><b>$</b> run simulation --hpc --ml-potential</p>
+<p class="cmd"><b>$</b> status: <span style="color:var(--cyan)">adopted</span> · collaboration: enabled</p>
+<p class="cmd"><b>$</b> next: quantum mean estimation</p>
+</div></div>
+</div></div></div>
+
+<section><div class="in">
+<h2><span class="path">~/research</span>Research experience</h2>
+<div class="tiles">
+<div class="tile"><h3>Portfolio optimization</h3><p>NTS distributions and Real-NVP models; R-to-Python translation, HPC execution. Stony Brook College of Business.</p></div>
+<div class="tile"><h3>ML-assisted simulation</h3><p>Atomistic simulation workflows with Python, Linux, VASP, and UMA. Chungnam National University.</p></div>
+<div class="tile"><h3>Electrocatalysts</h3><p>High-entropy alloy synthesis and TEM characterization for the hydrogen evolution reaction.</p></div>
+</div>
+<p class="note" style="margin-top:2rem">// theme preview — not the live homepage</p>
+</div></section>
+
+<script>
+var c=document.getElementById('rain'),x=c.getContext('2d'),cols,drops;
+function size(){c.width=c.offsetWidth;c.height=c.offsetHeight;cols=Math.floor(c.width/18);drops=Array.from({length:cols},function(){return Math.random()*c.height/18})}
+size();addEventListener('resize',size);
+var chars='01<>/\\|{}[]#$abcdef';
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(function(){
+ x.fillStyle='rgba(7,11,20,.18)';x.fillRect(0,0,c.width,c.height);
+ x.font='14px "JetBrains Mono",monospace';
+ for(var i=0;i<cols;i++){x.fillStyle=i%7===0?'#E879F9':'#22D3EE';
+  x.fillText(chars[Math.floor(Math.random()*chars.length)],i*18,drops[i]*18);
+  if(drops[i]*18>c.height&&Math.random()>.976)drops[i]=0;drops[i]++;}
+},66);
+</script>
+<script data-goatcounter="https://upsouthruier.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
