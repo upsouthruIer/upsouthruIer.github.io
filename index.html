@@ -610,7 +610,7 @@ function play(){clearInterval(timer);c.textContent='';o.textContent='';c.after(c
 timer=setInterval(function(){if(i<cmd.length){c.textContent+=cmd[i++];return}
 cur.remove();o.after(cur);if(li<lines.length){if(ch<lines[li].length){o.textContent+=lines[li][ch++]}else{o.textContent+='\n';li++;ch=0}return}
 clearInterval(timer)},38)}
-document.getElementById('treplay').addEventListener('click',function(){document.querySelectorAll('.termbody pre').forEach(function(e){if(e.id!=='tout')e.textContent=''});var i=document.querySelector('.term-input');if(i)i.value='';window._msgStep=0;play();});
+document.getElementById('treplay').addEventListener('click',function(){document.querySelectorAll('.termbody pre').forEach(function(e){if(e.id!=='tout')e.textContent=''});var i=document.querySelector('.term-input');if(i)i.value='';window._msgStep=0;var l=document.querySelector('.term-line');if(l)l.style.display='none';var c=document.getElementById('tcursor');if(c)c.style.display='';play();setTimeout(function(){if(l){l.style.display='';var i=document.querySelector('.term-input');if(i)i.focus()}if(c)c.style.display='none'},4700);});
 if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
 new IntersectionObserver(function(e){if(e[0].isIntersecting&&!started){started=true;play()}},{threshold:.4}).observe(document.getElementById('termbox'))}
 else{c.textContent=cmd}})();</script>
