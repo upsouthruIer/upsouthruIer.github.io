@@ -344,6 +344,8 @@ header{flex-wrap:wrap}header nav{flex-wrap:wrap}
 body:has(.maximized){overflow:hidden}
 
 .card.maximized{justify-content:flex-start}.card.maximized>*{flex:0 0 auto}
+
+#interests .in.two{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}@media(max-width:800px){#interests .in.two{grid-template-columns:1fr}}
 </style>
 <meta property="og:image" content="https://upsouthruier.github.io/og.png">
 <meta property="og:image:type" content="image/png">
@@ -547,12 +549,6 @@ body:has(.maximized){overflow:hidden}
 algorithm-design --complexity
 numerical-methods --scientific-computing</pre></div><button class="termreplay" id="treplay" type="button">↻ replay</button></div>
 
-    <h3>Quantum algorithms for mean estimation</h3>
-    <p>Estimating an expected value is the core of probabilistic computation, from Monte Carlo simulation to risk estimates. Classical sampling needs about 1/ε² samples to reach error ε. Quantum amplitude estimation can reach it with about 1/ε queries. I want to understand where that speedup holds and what it costs, and to apply it to problems in finance such as risk estimation and derivative pricing, which my portfolio optimization work touched on.</p>
-    <h3>Algorithm design and complexity analysis</h3>
-    <p>Query and sample complexity, and the gap between asymptotic speedups and what runs on real hardware.</p>
-    <h3>Numerical methods and scientific computing</h3>
-    <p>The thread through my simulation and HPC work so far. I have not yet published or completed research on quantum algorithms. In Spring 2027 I will audit CSE 330 (Introduction to Quantum Computing) and sit in on the CSE 639 graduate Quantum Computing seminar at Stony Brook.</p>
   </div>
   <div class="plot">
     <span class="tag">Illustration, not research results</span>
@@ -567,6 +563,14 @@ numerical-methods --scientific-computing</pre></div><button class="termreplay" i
     <label for="eps">Target error <input id="eps" type="range" min="1" max="3" step="0.05" value="2"></label>
     <div class="readout"><div>Classical samples<b id="nc"></b></div><div class="q">Quantum queries<b id="nq"></b></div></div>
     <p class="cap" style="margin-top:.75rem">Drag right for a tighter target error ε. Constants are dropped. Real speedups depend on the problem and on hardware noise.</p>
+  </div>
+  <div class="interest-text">
+    <h3>Quantum algorithms for mean estimation</h3>
+    <p>Estimating an expected value is the core of probabilistic computation, from Monte Carlo simulation to risk estimates. Classical sampling needs about 1/ε² samples to reach error ε. Quantum amplitude estimation can reach it with about 1/ε queries. I want to understand where that speedup holds and what it costs, and to apply it to problems in finance such as risk estimation and derivative pricing, which my portfolio optimization work touched on.</p>
+    <h3>Algorithm design and complexity analysis</h3>
+    <p>Query and sample complexity, and the gap between asymptotic speedups and what runs on real hardware.</p>
+    <h3>Numerical methods and scientific computing</h3>
+    <p>The thread through my simulation and HPC work so far. I have not yet published or completed research on quantum algorithms. In Spring 2027 I will audit CSE 330 (Introduction to Quantum Computing) and sit in on the CSE 639 graduate Quantum Computing seminar at Stony Brook.</p>
   </div>
 </div></section>
 
