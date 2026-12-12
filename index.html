@@ -254,6 +254,13 @@ h1 .a,h2,.name{text-shadow:2px 0 rgba(232,121,249,.35),-2px 0 rgba(34,211,238,.3
 .oneline{white-space:nowrap;font-size:.92em}@media(max-width:900px){.oneline{white-space:normal}}
 
 .summary ul{list-style:none;padding-left:.2rem}.summary li{position:relative;padding-left:1.3rem}.summary li::before{content:">";position:absolute;left:0;color:#22D3EE;font-family:var(--mono);font-weight:700}
+
+.bgline{margin:.35rem 0;line-height:1.65}
+.nowrap{white-space:nowrap}
+#contact ul.plain{list-style:none;padding-left:.2rem}
+#contact ul.plain li{position:relative;padding-left:1.3rem;margin:.55rem 0;line-height:1.6}
+#contact ul.plain li::before{content:">";position:absolute;left:0;color:#22D3EE;font-family:var(--mono);font-weight:700}
+#contact p{line-height:1.7}
 </style>
 </head>
 <body><canvas id="rain" aria-hidden="true"></canvas>
@@ -367,11 +374,13 @@ numerical-methods --scientific-computing</pre></div><button class="termreplay" i
   <div>
     <h2>Background</h2>
     <h3>B.S. Applied Mathematics and Statistics, Chemistry minor</h3>
-    <p>Stony Brook University. GPA 4.0/4.0, expected December 2027. CBRN specialist training, outstanding trainee (March 2023). Special Class Warrior qualification. Battalion marksmanship and 2-mile run, first place.</p>
+    <p class="bgline">Stony Brook University. GPA 4.0/4.0, expected December 2027.</p>
+    <p class="bgline">CBRN specialist training, outstanding trainee (March 2023).</p>
+    <p class="bgline">Special Class Warrior qualification. Battalion marksmanship and 2-mile run, first place.</p>
     <ul class="plain">
-      <li>Sergeant (senior enlisted), CBRN Specialist, R.O.K. Army (2023 – 2024).</li>
+      <li>Sergeant (senior enlisted), CBRN Specialist, R.O.K. Army <span class="nowrap">(2023 – 2024)</span>.</li>
       <li>Supported academic conferences with 80+ participants, MICE People (2024).</li>
-      <li>President of a 130+ member snowboard club, CNU_RIDE (2022 – 2023).</li>
+      <li>President of a 130+ member snowboard club, CNU_RIDE <span class="nowrap">(2022 – 2023)</span>.</li>
     </ul>
     <p style="margin-top:1rem">Programming &amp; computing: Python, R, Linux, HPC, parallel computing.<br>Scientific tools &amp; methods: VASP, molecular dynamics, UMA, AutoForce, Gaussian processes, TEM.<br>Languages: Korean (native), English (professional working proficiency).</p>
   </div>
