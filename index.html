@@ -626,7 +626,7 @@ document.querySelectorAll('.termbox').forEach(function(b){wire(b,'.termbar')});
 var body=document.querySelector('.termbody');
 if(body){
  var line=document.createElement('div');
- line.innerHTML='<span class="prompt">$</span> '; line.style.display='none'; new IntersectionObserver(function(e){if(e[0].isIntersecting){setTimeout(function(){line.style.display='';var c=document.getElementById('tcursor');if(c)c.style.display='none'},4200)}},{threshold:.4}).observe(body);
+ line.innerHTML='<span class="prompt">$</span> '; line.style.display='none'; new IntersectionObserver(function(e){if(e[0].isIntersecting){setTimeout(function(){line.style.display='';var c=document.getElementById('tcursor');if(c)c.style.display='none'},4700)}},{threshold:.4}).observe(body);
  var inp=document.createElement('input'); inp.className='term-input'; inp.placeholder=''; inp.setAttribute('aria-label','terminal input');
  line.appendChild(inp);
  var out=document.createElement('pre'); out.id='tuser'; out.style.cssText='color:#9FB6C9;white-space:pre-wrap;margin:.4rem 0 0;font-family:inherit'; body.appendChild(out); body.appendChild(line); var hint=document.createElement('div'); hint.textContent='type help and press Enter'; hint.style.cssText='padding:.45rem 1rem;font-size:.72em;color:#64748B;border-top:1px solid rgba(148,163,184,.15)'; body.parentNode.insertBefore(hint,body.nextSibling);
