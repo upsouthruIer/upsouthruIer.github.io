@@ -606,7 +606,7 @@ function play(){clearInterval(timer);c.textContent='';o.textContent='';c.after(c
 timer=setInterval(function(){if(i<cmd.length){c.textContent+=cmd[i++];return}
 cur.remove();o.after(cur);if(li<lines.length){if(ch<lines[li].length){o.textContent+=lines[li][ch++]}else{o.textContent+='\n';li++;ch=0}return}
 clearInterval(timer)},38)}
-document.getElementById('treplay').addEventListener('click',play);
+document.getElementById('treplay').addEventListener('click',function(){var o=document.querySelector('.term-out');if(o)o.textContent='';window._msgStep=0;play();});
 if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
 new IntersectionObserver(function(e){if(e[0].isIntersecting&&!started){started=true;play()}},{threshold:.4}).observe(document.getElementById('termbox'))}
 else{c.textContent=cmd}})();</script>
