@@ -297,6 +297,8 @@ h2{font-size:clamp(2.1rem,4.5vw,2.9rem)}
 h3,.tlhead{font-size:1.3rem}
 
 .focuslink{color:inherit;text-decoration:none}.focuslink:hover{text-decoration:underline}
+
+.valbox{margin-top:1rem;border:1px solid #1E3A4C;border-radius:14px;overflow:hidden;background:#0B1220}.valbox svg{display:block;width:100%}
 </style>
 </head>
 <body><canvas id="rain" aria-hidden="true"></canvas>
@@ -335,7 +337,7 @@ h3,.tlhead{font-size:1.3rem}
     <div class="big">15×</div>
     <p class="lbl">data-generation efficiency, through computational workflow improvements</p>
     <div id="dots"></div>
-    <p class="cap">Figure 1. Schematic of the reported 15× ratio, not measured data.</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" style="width:100%;margin-top:1rem;border-radius:10px;font-family:var(--mono)">
+    <p class="cap">Figure 1. Schematic of the reported 15× ratio, not measured data.</p><div class="valbox"><div class="termbar"><span></span><span></span><span></span><em>validation — parity</em></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" style="width:100%;margin-top:1rem;border-radius:10px;font-family:var(--mono)">
 <rect width="820" height="440" fill="#0B1220"/>
 <text x="36" y="42" fill="#22D3EE" font-size="21" font-weight="700">VALIDATION · MACHINE LEARNING MODEL (UMA) vs LEGACY PROGRAM</text>
 <rect x="90" y="60" width="300" height="300" fill="none" stroke="#334155"/>
@@ -442,7 +444,7 @@ h3,.tlhead{font-size:1.3rem}
 </g>
 <text x="450" y="345" fill="#93A4BC" font-size="15">r shown · ρ = 0.85 / 0.92 / 0.82</text>
 <text x="90" y="425" fill="#64748B" font-size="13">Schematic parity plot. Bars show reported correlations.</text>
-</svg>
+</svg></div>
   </div>
 </div></section>
 
