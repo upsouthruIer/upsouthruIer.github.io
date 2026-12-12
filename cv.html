@@ -29,6 +29,12 @@ h2{margin-top:2.4rem;margin-bottom:.9rem}
 .meta{line-height:1.8;word-break:break-word}
 @media(max-width:640px){.row{flex-direction:column;gap:.1rem}.row span{padding-top:0}}
 @media print{body{color:#000;background:#fff}.row span{color:#333}}
+
+.entry{margin-top:1.25rem}.entry>b{font-size:1.05rem}
+.subrow{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;color:#93A4BC;margin:.15rem 0 .35rem}
+.date{white-space:nowrap;color:#93A4BC;font-family:"JetBrains Mono",monospace;font-size:.86rem}
+li .date{margin-left:.35rem}
+@media(max-width:640px){.subrow{flex-direction:column;gap:0}}
 </style>
 </head>
 <body>
@@ -37,7 +43,7 @@ h2{margin-top:2.4rem;margin-bottom:.9rem}
 <p class="meta">Fort Lee, NJ · <a href="mailto:seungsoo.han@stonybrook.edu">seungsoo.han@stonybrook.edu</a> · <a href="https://www.linkedin.com/in/seungsoo-han/">linkedin.com/in/seungsoo-han</a></p>
 
 <h2>Education</h2>
-<div class="row"><b>Stony Brook University</b><span>Expected Dec 2027</span></div>
+<div class="entry"><b>Stony Brook University</b><div class="subrow"><span>B.S. candidate</span><span class="date">Expected Dec 2027</span></div></div>
 <p>B.S., Applied Mathematics and Statistics; minor in Chemistry. GPA 4.0/4.0, Dean's List.<br>
 Coursework: Linear Algebra, Probability and Statistics, Differential Equations, Finite Mathematical Structures, Microeconomics, Macroeconomics.<br>
 Spring 2027: auditing CSE 330 Introduction to Quantum Computing and sitting in on the CSE 639 Quantum Computing seminar.</p>
@@ -46,16 +52,16 @@ Spring 2027: auditing CSE 330 Introduction to Quantum Computing and sitting in o
 <p>Quantum algorithms for probabilistic computation and mean estimation; algorithm design and complexity analysis; numerical methods and scientific computing, with applications to risk estimation and derivative pricing in finance.</p>
 
 <h2>Research Experience</h2>
-<div class="row"><b>Stony Brook University, College of Business — Undergraduate Research Assistant</b><span>Mar – May 2026</span></div>
+<div class="entry"><b>Stony Brook University, College of Business</b><div class="subrow"><span>Undergraduate Research Assistant</span><span class="date">Mar – May 2026</span></div></div>
 <ul><li>Portfolio optimization research involving Normal Tempered Stable distributions and Real-NVP models.</li>
 <li>Translated an R-based workflow into Python and executed calculations in an HPC environment.</li></ul>
 
-<div class="row"><b>Chungnam National University, Department of Chemistry — Undergraduate Research Assistant</b><span>Mar 2025 – Jan 2026; Dec 2021 – Nov 2022</span></div>
+<div class="entry"><b>Chungnam National University, Department of Chemistry</b><div class="subrow"><span>Undergraduate Research Assistant</span><span class="date">Mar 2025 – Jan 2026 · Dec 2021 – Nov 2022</span></div></div>
 <ul><li>Machine-learning-assisted atomistic simulations; analyzed simulation data with Python, Linux, and VASP.</li>
 <li>Improved data-generation efficiency by approximately 15× through computational workflow improvements.</li>
 <li>Operated HPC resources, automated simulation workflows with UMA, and evaluated Gaussian-process predictions against molecular dynamics and experimental results.</li></ul>
 
-<div class="row"><b>Chungnam National University, Materials Science and Engineering — Undergraduate Research Assistant</b><span>Jul – Nov 2025</span></div>
+<div class="entry"><b>Chungnam National University, Materials Science and Engineering</b><div class="subrow"><span>Undergraduate Research Assistant</span><span class="date">Jul – Nov 2025</span></div></div>
 <ul><li>Synthesized high-entropy alloy electrocatalysts using carbothermal shock for the hydrogen evolution reaction.</li>
 <li>Characterized catalyst morphology, crystal structure, and elemental distribution using TEM.</li></ul>
 
@@ -68,9 +74,9 @@ Spring 2027: auditing CSE 330 Introduction to Quantum Computing and sitting in o
 
 <h2>Leadership &amp; Service</h2>
 <ul>
-<li>President, CNU_RIDE snowboard club (130 members), Chungnam National University, Mar 2022 – Jan 2023.</li>
-<li>Sergeant (senior enlisted soldier), CBRN Specialist, Republic of Korea Army, Jan 2023 – Jul 2024. Excellence Award, CBRN Specialist Training Course (Mar 2023).</li>
-<li>Office Assistant, MICE People, Sep – Nov 2024; supported academic conferences with 80+ participants.</li>
+<li><b>President, CNU_RIDE snowboard club</b> (130 members), Chungnam National University <span class="date">Mar 2022 – Jan 2023</span></li>
+<li><b>Sergeant (senior enlisted soldier), CBRN Specialist</b>, Republic of Korea Army <span class="date">Jan 2023 – Jul 2024</span><br>Excellence Award, CBRN Specialist Training Course (Mar 2023).</li>
+<li><b>Office Assistant, MICE People</b> <span class="date">Sep – Nov 2024</span><br>Supported academic conferences with 80+ participants.</li>
 </ul>
 
 <h2>Technical Skills</h2>
