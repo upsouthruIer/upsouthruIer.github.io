@@ -305,6 +305,11 @@ h3,.tlhead{font-size:1.3rem}
 .cursor{display:inline-block;width:.55em;height:1.05em;background:#22D3EE;vertical-align:-.15em;margin-left:.12em;animation:blink 1s steps(1) infinite}
 
 .sec.dark{background:transparent}
+
+.winbtn{cursor:pointer;border:0;padding:0}.winbtn:hover{filter:brightness(1.5)}
+.maximized{position:fixed!important;inset:4vh 4vw;z-index:90;overflow:auto;background:#0B1220}
+.minimized>*:not(.bar):not(.termbar){display:none!important}
+.term-input{background:transparent;border:0;outline:0;color:#E6EDF7;font:inherit;width:70%}
 </style>
 <meta property="og:image" content="https://upsouthruier.github.io/og.png">
 <meta property="og:image:type" content="image/png">
@@ -597,5 +602,36 @@ document.getElementById('treplay').addEventListener('click',play);
 if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
 new IntersectionObserver(function(e){if(e[0].isIntersecting&&!started){started=true;play()}},{threshold:.4}).observe(document.getElementById('termbox'))}
 else{c.textContent=cmd}})();</script>
+
+<script>(function(){
+function wire(box,barSel){
+ var bar=box.querySelector(barSel); if(!bar)return;
+ var dots=bar.querySelectorAll('span,i');
+ dots.forEach(function(d,i){d.classList.add('winbtn');d.title=['close','minimize','maximize'][i]||'';
+  d.addEventListener('click',function(){
+   if(i===0){box.style.display='none';var r=document.createElement('button');r.textContent='$ reopen terminal';r.className='termreplay';r.onclick=function(){box.style.display='';r.remove()};box.after(r)}
+   else if(i===1){box.classList.toggle('minimized')}
+   else{box.classList.toggle('maximized')}
+  })});
+}
+document.querySelectorAll('.card').forEach(function(b){wire(b,'.bar')});
+document.querySelectorAll('.termbox').forEach(function(b){wire(b,'.termbar')});
+// typing in interests terminal
+var body=document.querySelector('.termbody');
+if(body){
+ var line=document.createElement('div');
+ line.innerHTML='<span class="prompt">$</span> ';
+ var inp=document.createElement('input'); inp.className='term-input'; inp.placeholder='type help and press Enter'; inp.setAttribute('aria-label','terminal input');
+ line.appendChild(inp); body.appendChild(line);
+ var out=document.createElement('pre'); out.id='tuser'; out.style.cssText='color:#9FB6C9;white-space:pre-wrap;margin:.4rem 0 0;font-family:inherit'; body.appendChild(out);
+ inp.addEventListener('keydown',function(e){
+  if(e.key!=='Enter')return;
+  var v=inp.value.trim().toLowerCase(); inp.value='';
+  var msgs={help:'commands: whoami, interests, research, contact, clear',whoami:'Seungsoo Han — data analysis, efficient workflows',interests:'quantum algorithms, algorithm design, numerical methods',research:'scroll to Research experience below',contact:'seungsoo.han@stonybrook.edu'};
+  if(v==='clear'){out.textContent='';return}
+  out.textContent+='$ '+v+'\n'+(msgs[v]||'command not found: '+v+' (try help)')+'\n';
+ });
+}
+})();</script>
 </body>
 </html>
