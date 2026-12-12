@@ -630,7 +630,7 @@ if(body){
  var out=document.createElement('pre'); out.id='tuser'; out.style.cssText='color:#9FB6C9;white-space:pre-wrap;margin:.4rem 0 0;font-family:inherit'; body.appendChild(out); body.appendChild(line); var hint=document.createElement('div'); hint.textContent='type help and press Enter'; hint.style.cssText='font-size:.72em;color:#64748B;margin-top:.4rem'; body.appendChild(hint);
  inp.addEventListener('keydown',function(e){
   if(e.key!=='Enter')return;
-  var v=inp.value.trim().toLowerCase(); inp.value='';
+  inp.dataset.raw=inp.value.trim(); var v=inp.value.trim().toLowerCase(); inp.value='';
   var msgs={help:'commands: whoami, interests, research, contact, message, clear',whoami:'Seungsoo Han — data analysis, efficient workflows',interests:'quantum algorithms, algorithm design, numerical methods',research:'scroll to Research experience below',contact:'seungsoo.han@stonybrook.edu'};
   function reply(v){
    if(msgs[v])return msgs[v];
@@ -642,7 +642,14 @@ if(body){
    if(/취업|인턴|job|intern/.test(v))return 'seeking data analysis opportunities. contact by email.';
    return 'I only know a few commands yet. try help.';
   }
-  if(v==='message'){out.textContent+='$ message\nopening message form...\n';window.open('https://docs.google.com/forms/d/e/1FAIpQLSd5fKl9XcJJU6aEwcqMjHrFJjOQDTd__luxnTnCtJkdmb1pzA/viewform','_blank');return}
+  if(window._msgStep){
+   out.textContent+='$ '+inp.dataset.raw+'\n';
+   if(window._msgStep===1){window._msgName=inp.dataset.raw;window._msgStep=2;out.textContent+='contact (optional, Enter to skip):\n';body.scrollTop=body.scrollHeight;return}
+   if(window._msgStep===2){window._msgContact=inp.dataset.raw;window._msgStep=3;out.textContent+='message:\n';body.scrollTop=body.scrollHeight;return}
+   var fd=new FormData();fd.append('entry.688295459',window._msgName);fd.append('entry.1903862564',window._msgContact||'');fd.append('entry.721766846',inp.dataset.raw);
+   fetch('https://docs.google.com/forms/d/e/1FAIpQLSd5fKl9XcJJU6aEwcqMjHrFJjOQDTd__luxnTnCtJkdmb1pzA/formResponse',{method:'POST',mode:'no-cors',body:fd});
+   window._msgStep=0;out.textContent+='message sent. thank you.\n';body.scrollTop=body.scrollHeight;return}
+  if(v==='message'){window._msgStep=1;out.textContent+='$ message\nname:\n';body.scrollTop=body.scrollHeight;return}
   if(v==='clear'){out.textContent='';return}
   out.textContent+='$ '+v+'\n'+reply(v)+'\n'; body.scrollTop=body.scrollHeight;
  });
