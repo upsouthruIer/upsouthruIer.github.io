@@ -220,6 +220,15 @@ body{letter-spacing:.01em}
 #bgveil{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,11,20,.72),rgba(7,11,20,.88))}
 .sec,.hero{background:transparent}
 header{background:rgba(7,11,20,.88);backdrop-filter:blur(8px)}
+
+/* CRT retro screen */
+#crt{position:fixed;inset:0;z-index:60;pointer-events:none;
+ background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px),
+ radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.42) 100%);
+ mix-blend-mode:multiply;animation:crtflicker 4s infinite}
+@keyframes crtflicker{0%,100%{opacity:.92}48%{opacity:.92}50%{opacity:.82}52%{opacity:.92}78%{opacity:.88}80%{opacity:.92}}
+h1 .a,h2,.name{text-shadow:2px 0 rgba(232,121,249,.35),-2px 0 rgba(34,211,238,.35)}
+@media(prefers-reduced-motion:reduce){#crt{animation:none}}
 </style>
 <link rel="stylesheet" href="bg.css">
 </head>
@@ -387,5 +396,5 @@ var ticking=false;function upd(){bg.style.transform='translateY('+(window.scroll
 addEventListener('scroll',function(){if(!ticking){requestAnimationFrame(upd);ticking=true}},{passive:true});upd();})();
 </script>
 <script data-goatcounter="https://upsouthruier.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-</body>
+<div id="crt" aria-hidden="true"></div></body>
 </html>
