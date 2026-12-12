@@ -301,6 +301,8 @@ h3,.tlhead{font-size:1.3rem}
 .valbox{margin-top:1rem;border:1px solid #1E3A4C;border-radius:14px;overflow:hidden;background:#0B1220}.valbox svg{display:block;width:100%}
 
 .card{border-radius:14px;overflow:hidden}.card .bar{background:#0B1526;border-bottom:1px solid #1E3A4C;padding:.55rem .8rem}
+
+.cursor{display:inline-block;width:.55em;height:1.05em;background:#22D3EE;vertical-align:-.15em;margin-left:.12em;animation:blink 1s steps(1) infinite}
 </style>
 </head>
 <body><canvas id="rain" aria-hidden="true"></canvas>
@@ -494,7 +496,7 @@ h3,.tlhead{font-size:1.3rem}
 <section class="sec dark split" id="interests"><div class="in two">
   <div>
     <h2>Research interests</h2>
-    <div class="termbox" id="termbox"><div class="termbar"><span></span><span></span><span></span><em>seungsoo@stonybrook: ~/interests</em></div><div class="termbody"><div><span class="prompt">$</span> <span id="tcmd"></span><span class="cursor">▋</span></div><pre id="tout">quantum-algorithms --mean-estimation
+    <div class="termbox" id="termbox"><div class="termbar"><span></span><span></span><span></span><em>seungsoo@stonybrook: ~/interests</em></div><div class="termbody"><div><span class="prompt">$</span> <span id="tcmd"></span><span class="cursor" id="tcursor"></span></div><pre id="tout">quantum-algorithms --mean-estimation
 algorithm-design --complexity
 numerical-methods --scientific-computing</pre></div><button class="termreplay" id="treplay" type="button">↻ replay</button></div>
 
@@ -579,9 +581,9 @@ if(drops[i]*18<0&&Math.random()>.976)drops[i]=c.height/18;drops[i]-=.55+Math.min
 <script data-goatcounter="https://upsouthruier.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <div id="crt" aria-hidden="true"></div>
 <script>(function(){var cmd='interests --list',lines=['quantum-algorithms --mean-estimation','algorithm-design --complexity','numerical-methods --scientific-computing'],c=document.getElementById('tcmd'),o=document.getElementById('tout'),timer,started=false;
-function play(){clearInterval(timer);c.textContent='';o.textContent='';var i=0,li=0,ch=0;
+function play(){clearInterval(timer);c.textContent='';o.textContent='';c.after(cur);var i=0,li=0,ch=0;
 timer=setInterval(function(){if(i<cmd.length){c.textContent+=cmd[i++];return}
-if(li<lines.length){if(ch<lines[li].length){o.textContent+=lines[li][ch++]}else{o.textContent+='\n';li++;ch=0}return}
+cur.remove();o.after(cur);if(li<lines.length){if(ch<lines[li].length){o.textContent+=lines[li][ch++]}else{o.textContent+='\n';li++;ch=0}return}
 clearInterval(timer)},38)}
 document.getElementById('treplay').addEventListener('click',play);
 if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
