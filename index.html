@@ -628,8 +628,18 @@ if(body){
   if(e.key!=='Enter')return;
   var v=inp.value.trim().toLowerCase(); inp.value='';
   var msgs={help:'commands: whoami, interests, research, contact, clear',whoami:'Seungsoo Han — data analysis, efficient workflows',interests:'quantum algorithms, algorithm design, numerical methods',research:'scroll to Research experience below',contact:'seungsoo.han@stonybrook.edu'};
+  function reply(v){
+   if(msgs[v])return msgs[v];
+   if(/안녕|hello|hi|hey/.test(v))return 'hello. type help to see what I can answer.';
+   if(/누구|who/.test(v))return msgs.whoami;
+   if(/연구|research|논문|paper/.test(v))return '3 research papers. see Publications below.';
+   if(/연락|이메일|contact|email/.test(v))return msgs.contact;
+   if(/양자|quantum/.test(v))return 'current focus: quantum algorithms for mean estimation.';
+   if(/취업|인턴|job|intern/.test(v))return 'seeking data analysis opportunities. contact by email.';
+   return 'I only know a few commands yet. try help.';
+  }
   if(v==='clear'){out.textContent='';return}
-  out.textContent+='$ '+v+'\n'+(msgs[v]||'command not found: '+v+' (try help)')+'\n';
+  out.textContent+='$ '+v+'\n'+reply(v)+'\n';
  });
 }
 })();</script>
