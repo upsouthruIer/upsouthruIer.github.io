@@ -400,11 +400,6 @@ setInterval(function(){x.fillStyle='rgba(7,11,20,.18)';x.fillRect(0,0,c.width,c.
 for(var i=0;i<cols;i++){x.fillStyle=i%7===0?'#E879F9':'#22D3EE';x.fillText(chars[Math.floor(Math.random()*chars.length)],i*18,drops[i]*18);
 if(drops[i]*18<0&&Math.random()>.976)drops[i]=c.height/18;drops[i]-=.55+Math.min(3,Math.abs(window.scrollY-(window._ly||0))/50);window._ly=window.scrollY;}},66);}
 </script>
-<script>
-(function(){var bg=document.getElementById('bgphoto');if(!bg||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var ticking=false;function upd(){bg.style.transform='translateY('+(window.scrollY*.18)+'px)';ticking=false}
-addEventListener('scroll',function(){if(!ticking){requestAnimationFrame(upd);ticking=true}},{passive:true});upd();})();
-</script>
 <script data-goatcounter="https://upsouthruier.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <div id="crt" aria-hidden="true"></div>
 <script>(function(){var cmd='interests --list',lines=['quantum-algorithms --mean-estimation','algorithm-design --complexity','numerical-methods --scientific-computing'],c=document.getElementById('tcmd'),o=document.getElementById('tout'),timer,started=false;
