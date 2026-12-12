@@ -312,6 +312,8 @@ h3,.tlhead{font-size:1.3rem}
 .term-input{background:transparent;border:0;outline:0;color:#E6EDF7;font:inherit;width:70%}
 
 .term-input{caret-color:#22D3EE}
+
+.termbody{height:16em;overflow-y:auto}.term-input::placeholder{font-size:.78em;color:#64748B}
 </style>
 <meta property="og:image" content="https://upsouthruier.github.io/og.png">
 <meta property="og:image:type" content="image/png">
@@ -642,7 +644,7 @@ if(body){
   }
   if(v==='message'){out.textContent+='$ message\nopening message form...\n';window.open('https://docs.google.com/forms/d/e/1FAIpQLSd5fKl9XcJJU6aEwcqMjHrFJjOQDTd__luxnTnCtJkdmb1pzA/viewform','_blank');return}
   if(v==='clear'){out.textContent='';return}
-  out.textContent+='$ '+v+'\n'+reply(v)+'\n';
+  out.textContent+='$ '+v+'\n'+reply(v)+'\n'; body.scrollTop=body.scrollHeight;
  });
 }
 })();</script>
