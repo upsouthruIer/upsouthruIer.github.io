@@ -23,6 +23,8 @@ body>*{position:relative;z-index:1}
  radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.42) 100%)}
 @keyframes crtflicker{0%,100%{opacity:.92}48%{opacity:.92}50%{opacity:.82}52%{opacity:.92}78%{opacity:.88}80%{opacity:.92}}
 @media(prefers-reduced-motion:reduce){#crt{animation:none}}
+
+ul{list-style:none}ul li{position:relative}ul li::before{content:">";position:absolute;left:-1.15rem;color:#22D3EE;font-family:"JetBrains Mono",monospace;font-weight:700}
 </style>
 </head>
 <body><canvas id="rain" aria-hidden="true"></canvas><div id="crt" aria-hidden="true"></div>
