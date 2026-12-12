@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Seungsoo Han — Applied Mathematics and Statistics student at Stony Brook University (GPA 4.0) working on scientific computing, ML-assisted simulation, HPC, and quantum algorithms for probabilistic computation.">
 <link rel="canonical" href="https://upsouthruier.github.io/">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Seungsoo Han — Scientific Computing, Moving into Quantum Algorithms">
 <meta property="og:description" content="Applied Mathematics and Statistics at Stony Brook University. ML-assisted atomistic simulation, HPC, portfolio optimization, and quantum algorithms for mean estimation.">
@@ -214,9 +214,16 @@ a{color:var(--red)}
 h1 .a,h1 .b,h1 .c,h2,h3,.name,.big,summary .t{font-family:var(--mono);letter-spacing:-.02em}
 h1 .a{font-weight:700}
 body{letter-spacing:.01em}
+
+/* parallax photo background */
+#bgphoto{position:fixed;inset:-12% 0;z-index:-2;background-size:cover;background-position:center;opacity:.34;will-change:transform}
+#bgveil{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,11,20,.72),rgba(7,11,20,.88))}
+.sec,.hero{background:transparent}
+header{background:rgba(7,11,20,.88);backdrop-filter:blur(8px)}
 </style>
+<link rel="stylesheet" href="bg.css">
 </head>
-<body>
+<body><div id="bgphoto" class="bgimg" aria-hidden="true"></div><div id="bgveil" aria-hidden="true"></div>
 <header>
   <strong><span style="font-family:var(--mono);color:#E6EDF7">|S<span style="color:#22D3EE">⟩</span></span>&nbsp; Seungsoo Han</strong>
   <nav aria-label="Sections"><a href="#profile">Profile</a><a href="#home">Highlights</a><a href="#research">Research</a><a href="#manuscripts">Manuscripts</a><a href="#interests">Interests</a><a href="#contact">Contact</a></nav>
@@ -373,6 +380,11 @@ size();addEventListener('resize',size);
 setInterval(function(){x.fillStyle='rgba(7,11,20,.18)';x.fillRect(0,0,c.width,c.height);x.font='14px "JetBrains Mono",monospace';
 for(var i=0;i<cols;i++){x.fillStyle=i%7===0?'#E879F9':'#22D3EE';x.fillText(chars[Math.floor(Math.random()*chars.length)],i*18,drops[i]*18);
 if(drops[i]*18>c.height&&Math.random()>.976)drops[i]=0;drops[i]++;}},66);}
+</script>
+<script>
+(function(){var bg=document.getElementById('bgphoto');if(!bg||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var ticking=false;function upd(){bg.style.transform='translateY('+(window.scrollY*.18)+'px)';ticking=false}
+addEventListener('scroll',function(){if(!ticking){requestAnimationFrame(upd);ticking=true}},{passive:true});upd();})();
 </script>
 <script data-goatcounter="https://upsouthruier.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
