@@ -235,7 +235,7 @@ h1 .a,h2,.name{text-shadow:2px 0 rgba(232,121,249,.35),-2px 0 rgba(34,211,238,.3
 .termbody{padding:1rem;font-size:.92rem;min-height:7.2em;box-sizing:border-box}.prompt{color:#E879F9}.cursor{color:#22D3EE;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 #tout{color:#9FB6C9;white-space:pre-wrap;margin:.6rem 0 0;font-family:inherit}
-.term다시 재생{background:none;border:0;border-top:1px solid #1E3A4C;color:#22D3EE;font-family:inherit;padding:.5rem .8rem;cursor:pointer;width:100%;text-align:left}
+.termreplay{background:none;border:0;border-top:1px solid #1E3A4C;color:#22D3EE;font-family:inherit;padding:.5rem .8rem;cursor:pointer;width:100%;text-align:left}
 
 .tl .r{line-height:1.65}.tl .sub{display:block;margin-top:.25rem;color:#B9C9DA}
 
@@ -632,7 +632,7 @@ section{scroll-margin-top:160px}
     <h2>연구 관심사</h2>
     <div class="termbox" id="termbox"><div class="termbar"><span></span><span></span><span></span><em>seungsoo@stonybrook: ~/interests</em></div><div class="termbody"><div><span class="prompt">$</span> <span id="tcmd"></span><span class="cursor" id="tcursor"></span></div><pre id="tout">quantum-algorithms --mean-estimation
 algorithm-design --complexity
-numerical-methods --scientific-computing</pre></div><button class="term다시 재생" id="treplay" type="button">↻ 다시 재생</button></div>
+numerical-methods --scientific-computing</pre></div><button class="termreplay" id="treplay" type="button">↻ 다시 재생</button></div>
 
   </div>
   <div class="plot">
@@ -734,7 +734,7 @@ function wire(box,barSel){
  var dots=bar.querySelectorAll('span,i');
  dots.forEach(function(d,i){d.classList.add('winbtn');d.title=['close','minimize','maximize'][i]||'';
   d.addEventListener('click',function(){
-   if(i===0){box.classList.remove('maximized','minimized');box.style.display='none';var r=document.createElement('button');r.textContent='$ reopen terminal';r.className='term다시 재생';r.onclick=function(){box.style.display='';box.classList.remove('maximized','minimized');r.remove()};box.after(r)}
+   if(i===0){box.classList.remove('maximized','minimized');box.style.display='none';var r=document.createElement('button');r.textContent='$ reopen terminal';r.className='termreplay';r.onclick=function(){box.style.display='';box.classList.remove('maximized','minimized');r.remove()};box.after(r)}
    else if(i===1){box.classList.remove('maximized');box.classList.toggle('minimized')}
    else{box.classList.remove('minimized');box.classList.toggle('maximized')}
   })});
