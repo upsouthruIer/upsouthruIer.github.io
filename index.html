@@ -620,7 +620,7 @@ document.querySelectorAll('.termbox').forEach(function(b){wire(b,'.termbar')});
 var body=document.querySelector('.termbody');
 if(body){
  var line=document.createElement('div');
- line.innerHTML='<span class="prompt">$</span> ';
+ line.innerHTML='<span class="prompt">$</span> '; line.style.display='none'; setTimeout(function(){line.style.display=''},4200);
  var inp=document.createElement('input'); inp.className='term-input'; inp.placeholder='type help and press Enter'; inp.setAttribute('aria-label','terminal input');
  line.appendChild(inp);
  var out=document.createElement('pre'); out.id='tuser'; out.style.cssText='color:#9FB6C9;white-space:pre-wrap;margin:.4rem 0 0;font-family:inherit'; body.appendChild(out); body.appendChild(line);
