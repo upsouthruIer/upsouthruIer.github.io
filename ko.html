@@ -632,7 +632,7 @@ section{scroll-margin-top:160px}
     <h2>연구 관심사</h2>
     <div class="termbox" id="termbox"><div class="termbar"><span></span><span></span><span></span><em>seungsoo@stonybrook: ~/interests</em></div><div class="termbody"><div><span class="prompt">$</span> <span id="tcmd"></span><span class="cursor" id="tcursor"></span></div><pre id="tout">quantum-algorithms --mean-estimation
 algorithm-design --complexity
-numerical-methods --scientific-computing</pre></div><button class="term다시 재생" id="t다시 재생" type="button">↻ 다시 재생</button></div>
+numerical-methods --scientific-computing</pre></div><button class="term다시 재생" id="treplay" type="button">↻ 다시 재생</button></div>
 
   </div>
   <div class="plot">
@@ -723,7 +723,7 @@ function play(){clearInterval(timer);c.textContent='';o.textContent='';c.after(c
 timer=setInterval(function(){if(i<cmd.length){c.textContent+=cmd[i++];return}
 cur.remove();o.after(cur);if(li<lines.length){if(ch<lines[li].length){o.textContent+=lines[li][ch++]}else{o.textContent+='\n';li++;ch=0}return}
 clearInterval(timer)},38)}
-document.getElementById('t다시 재생').addEventListener('click',function(){document.querySelectorAll('.termbody pre').forEach(function(e){if(e.id!=='tout')e.textContent=''});var i=document.querySelector('.term-input');if(i)i.value='';window._msgStep=0;var l=document.querySelector('.term-line');if(l)l.style.display='none';var c=document.getElementById('tcursor');if(c)c.style.display='';play();setTimeout(function(){if(l){l.style.display='';var i=document.querySelector('.term-input');if(i)i.focus()}if(c)c.style.display='none'},4700);});
+document.getElementById('treplay').addEventListener('click',function(){document.querySelectorAll('.termbody pre').forEach(function(e){if(e.id!=='tout')e.textContent=''});var i=document.querySelector('.term-input');if(i)i.value='';window._msgStep=0;var l=document.querySelector('.term-line');if(l)l.style.display='none';var c=document.getElementById('tcursor');if(c)c.style.display='';play();setTimeout(function(){if(l){l.style.display='';var i=document.querySelector('.term-input');if(i)i.focus()}if(c)c.style.display='none'},4700);});
 if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
 new IntersectionObserver(function(e){if(e[0].isIntersecting&&!started){started=true;play()}},{threshold:.4}).observe(document.getElementById('termbox'))}
 else{c.textContent=cmd}})();</script>
