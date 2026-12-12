@@ -630,9 +630,9 @@ section{scroll-margin-top:160px}
 <section class="sec dark split" id="interests"><div class="in two">
   <div>
     <h2>연구 관심사</h2>
-    <div class="termbox" id="termbox"><div class="termbar"><span></span><span></span><span></span><em>seungsoo@stonybrook: ~/interests</em></div><div class="termbody"><div><span class="prompt">$</span> <span id="tcmd"></span><span class="cursor" id="tcursor"></span></div><pre id="tout">quantum-algorithms --mean-estimation
-algorithm-design --complexity
-numerical-methods --scientific-computing</pre></div><button class="termreplay" id="treplay" type="button">↻ 다시 재생</button></div>
+    <div class="termbox" id="termbox"><div class="termbar"><span></span><span></span><span></span><em>seungsoo@stonybrook: ~/관심사</em></div><div class="termbody"><div><span class="prompt">$</span> <span id="tcmd"></span><span class="cursor" id="tcursor"></span></div><pre id="tout">양자-알고리즘 --평균-추정
+알고리즘-설계 --복잡도
+수치-방법     --과학-컴퓨팅</pre></div><button class="termreplay" id="treplay" type="button">↻ 다시 재생</button></div>
 
   </div>
   <div class="plot">
@@ -718,7 +718,7 @@ if(drops[i]*18<0&&Math.random()>.976)drops[i]=c.height/18;drops[i]-=.55+Math.min
 </script>
 <script data-goatcounter="https://upsouthruier.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <div id="crt" aria-hidden="true"></div>
-<script>(function(){var cmd='interests --list',lines=['quantum-algorithms --mean-estimation','algorithm-design --complexity','numerical-methods --scientific-computing'],c=document.getElementById('tcmd'),o=document.getElementById('tout'),cur=document.getElementById('tcursor'),timer,started=false;
+<script>(function(){var cmd='관심사 --목록',lines=['양자-알고리즘 --평균-추정','알고리즘-설계 --복잡도','수치-방법     --과학-컴퓨팅'],c=document.getElementById('tcmd'),o=document.getElementById('tout'),cur=document.getElementById('tcursor'),timer,started=false;
 function play(){clearInterval(timer);c.textContent='';o.textContent='';c.after(cur);var i=0,li=0,ch=0;
 timer=setInterval(function(){if(i<cmd.length){c.textContent+=cmd[i++];return}
 cur.remove();o.after(cur);if(li<lines.length){if(ch<lines[li].length){o.textContent+=lines[li][ch++]}else{o.textContent+='\n';li++;ch=0}return}
@@ -752,9 +752,10 @@ if(body){
  inp.addEventListener('keydown',function(e){
   if(e.key!=='Enter')return;
   inp.dataset.raw=inp.value.trim(); var v=inp.value.trim().toLowerCase(); inp.value='';blk.style.transform='translateX(0)';
-  var msgs={help:'commands: whoami, interests, research, contact, message, clear',whoami:'Seungsoo Han — data analysis, efficient workflows',interests:'quantum algorithms, algorithm design, numerical methods',research:'scroll to Research experience below',contact:'seungsoo.han@stonybrook.edu'};
+  var msgs={help:'commands: whoami, interests, research, contact, message, clear',whoami:'Seungsoo Han — data analysis, efficient workflows',interests:'양자 알고리즘, 알고리즘 설계, 수치 방법',research:'scroll to Research experience below',contact:'seungsoo.han@stonybrook.edu'};
   function reply(v){
    if(msgs[v])return msgs[v];
+   if(/관심사/.test(v))return msgs.interests;
    if(/안녕|hello|hi|hey/.test(v))return 'hello. type help to see what I can answer.';
    if(/누구|who/.test(v))return msgs.whoami;
    if(/연구|research|논문|paper/.test(v))return '3 research papers. see Publications below.';
