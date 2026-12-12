@@ -238,6 +238,8 @@ h1 .a,h2,.name{text-shadow:2px 0 rgba(232,121,249,.35),-2px 0 rgba(34,211,238,.3
 .termreplay{background:none;border:0;border-top:1px solid #1E3A4C;color:#22D3EE;font-family:inherit;padding:.5rem .8rem;cursor:pointer;width:100%;text-align:left}
 
 .tl .r{line-height:1.65}.tl .sub{display:block;margin-top:.25rem;color:#B9C9DA}
+
+.leadbullets{list-style:none;padding:0;margin:1rem 0 1.6rem;max-width:62rem}.leadbullets li{position:relative;padding:.45rem 0 .45rem 1.4rem;line-height:1.6;color:#C7D5E6}.leadbullets li::before{content:">";position:absolute;left:0;color:#22D3EE;font-family:var(--mono);font-weight:700}.leadbullets b{color:#E6EDF7}
 </style>
 </head>
 <body><canvas id="rain" aria-hidden="true"></canvas>
@@ -249,7 +251,12 @@ h1 .a,h2,.name{text-shadow:2px 0 rgba(232,121,249,.35),-2px 0 rgba(34,211,238,.3
 
 <section class="sec prof" id="profile"><div class="in">
   <p class="name">Seungsoo Han</p>
-  <p class="lead">Applied Mathematics &amp; Statistics student (Chemistry minor) at Stony Brook University (GPA 4.0/4.0), with research experience in machine-learning-assisted atomistic simulation, high-performance computing, and portfolio optimization. Interested in quantum algorithms for probabilistic computation and mean estimation, algorithm design and complexity analysis, and numerical methods, with the goal of applying them to complex problems in finance such as risk estimation and derivative pricing.</p>
+  <ul class="leadbullets">
+    <li><b>Applied Mathematics &amp; Statistics</b> student (Chemistry minor), Stony Brook University — GPA 4.0/4.0</li>
+    <li><b>Research experience</b> — machine-learning-assisted atomistic simulation · high-performance computing · portfolio optimization</li>
+    <li><b>Interests</b> — quantum algorithms for probabilistic computation and mean estimation · algorithm design and complexity analysis · numerical methods</li>
+    <li><b>Goal</b> — applying these methods to complex problems in finance, such as risk estimation and derivative pricing</li>
+  </ul>
   <div class="tl">
     <div class="r"><span class="w">Expected Dec 2027</span><div><b>B.S. Applied Mathematics and Statistics, Chemistry minor</b><br class="sub"><span class="sub">Stony Brook University, GPA 4.0/4.0<br>Coursework: Linear Algebra, Probability Theory, Survey of Probability and Statistics, Differential Equations, Microeconomics, Macroeconomics, Principles of Accounting</span></div></div>
     <div class="r"><span class="w">Mar – May 2026</span><div><b>Undergraduate Research Assistant, Stony Brook College of Business</b><br class="sub"><span class="sub">Portfolio optimization with NTS distributions and Real-NVP models; R-to-Python translation, HPC execution</span></div></div>
