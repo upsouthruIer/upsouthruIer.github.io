@@ -752,7 +752,7 @@ if(body){
  inp.addEventListener('keydown',function(e){
   if(e.key!=='Enter')return;
   inp.dataset.raw=inp.value.trim(); var v=inp.value.trim().toLowerCase(); inp.value='';blk.style.transform='translateX(0)';
-  var msgs={help:'commands: whoami, interests, research, contact, message, clear',whoami:'Seungsoo Han — data analysis, efficient workflows',interests:'양자 알고리즘, 알고리즘 설계, 수치 방법',research:'scroll to Research experience below',contact:'seungsoo.han@stonybrook.edu'};
+  var msgs={help:'commands: whoami, interests, research, contact, message, clear',whoami:'Seungsoo Han — data analyst for efficient workflows',interests:'양자 알고리즘, 알고리즘 설계, 수치 방법',research:'scroll to Research experience below',contact:'seungsoo.han@stonybrook.edu'};
   function reply(v){
    if(msgs[v])return msgs[v];
    if(/관심사/.test(v))return msgs.interests;
