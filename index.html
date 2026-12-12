@@ -333,7 +333,7 @@ header .brand,header .logo{font-size:1.15rem}
 
 .term-input{caret-color:transparent}
 
-.term-input{width:2ch!important;min-width:2ch}
+.term-input{width:auto}
 </style>
 <meta property="og:image" content="https://upsouthruier.github.io/og.png">
 <meta property="og:image:type" content="image/png">
@@ -643,14 +643,14 @@ document.querySelectorAll('.termbox').forEach(function(b){wire(b,'.termbar')});
 // typing in interests terminal
 var body=document.querySelector('.termbody');
 if(body){
- var line=document.createElement('div');
+ var line=document.createElement('div');line.className='term-line';
  line.innerHTML='<span class="prompt">$</span> '; line.style.display='none'; new IntersectionObserver(function(e){if(e[0].isIntersecting){setTimeout(function(){line.style.display='';inp.focus();var c=document.getElementById('tcursor');if(c)c.style.display='none'},4700)}},{threshold:.4}).observe(body);
  var inp=document.createElement('input'); inp.className='term-input'; inp.placeholder=''; inp.setAttribute('aria-label','terminal input');
- line.appendChild(inp);var blk=document.createElement('span');blk.style.cssText='display:inline-block;width:.55em;height:1.05em;background:#22D3EE;vertical-align:-.15em;animation:blink 1s steps(1) infinite;margin-left:-.1em;pointer-events:none';line.appendChild(blk);inp.addEventListener('input',function(){inp.style.width=Math.max(2,inp.value.length+1)+'ch';blk.style.transform='translateX('+(inp.value.length*.6)+'em)'});
+ line.appendChild(inp);var blk=document.createElement('span');blk.style.cssText='display:inline-block;width:.55em;height:1.05em;background:#22D3EE;vertical-align:-.15em;animation:blink 1s steps(1) infinite;margin-left:-.1em;pointer-events:none';line.appendChild(blk);inp.addEventListener('input',function(){inp.size=Math.max(1,inp.value.length)});
  var out=document.createElement('pre'); out.id='tuser'; out.style.cssText='color:#9FB6C9;white-space:pre-wrap;margin:.4rem 0 0;font-family:inherit'; body.addEventListener('click',function(){inp.focus()});body.appendChild(out); body.appendChild(line); var hint=document.createElement('div'); hint.textContent='click here to interact, then type help and press Enter'; hint.style.cssText='padding:.45rem 1rem;font-size:.72em;color:#64748B;border-top:1px solid rgba(148,163,184,.15)'; body.parentNode.insertBefore(hint,body.nextSibling);
  inp.addEventListener('keydown',function(e){
   if(e.key!=='Enter')return;
-  inp.dataset.raw=inp.value.trim(); var v=inp.value.trim().toLowerCase(); inp.value='';
+  inp.dataset.raw=inp.value.trim(); var v=inp.value.trim().toLowerCase(); inp.value='';inp.size=1;
   var msgs={help:'commands: whoami, interests, research, contact, message, clear',whoami:'Seungsoo Han — data analysis, efficient workflows',interests:'quantum algorithms, algorithm design, numerical methods',research:'scroll to Research experience below',contact:'seungsoo.han@stonybrook.edu'};
   function reply(v){
    if(msgs[v])return msgs[v];
@@ -662,7 +662,7 @@ if(body){
    if(/취업|인턴|job|intern/.test(v))return 'seeking data analysis opportunities. contact by email.';
    return 'I only know a few commands yet. try help.';
   }
-  if(window._msgStep){
+  if(window._msgStep&&v==='clear'){window._msgStep=0;out.textContent+='$ clear\ncancelled.\n';body.scrollTop=body.scrollHeight;return} if(window._msgStep){
    out.textContent+='$ '+inp.dataset.raw+'\n';
    if(window._msgStep===1){window._msgName=inp.dataset.raw;window._msgStep=2;out.textContent+='contact (optional, Enter to skip):\n';body.scrollTop=body.scrollHeight;return}
    if(window._msgStep===2){window._msgContact=inp.dataset.raw;window._msgStep=3;out.textContent+='message:\n';body.scrollTop=body.scrollHeight;return}
