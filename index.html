@@ -582,7 +582,7 @@ if(drops[i]*18<0&&Math.random()>.976)drops[i]=c.height/18;drops[i]-=.55+Math.min
 </script>
 <script data-goatcounter="https://upsouthruier.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <div id="crt" aria-hidden="true"></div>
-<script>(function(){var cmd='interests --list',lines=['quantum-algorithms --mean-estimation','algorithm-design --complexity','numerical-methods --scientific-computing'],c=document.getElementById('tcmd'),o=document.getElementById('tout'),timer,started=false;
+<script>(function(){var cmd='interests --list',lines=['quantum-algorithms --mean-estimation','algorithm-design --complexity','numerical-methods --scientific-computing'],c=document.getElementById('tcmd'),o=document.getElementById('tout'),cur=document.getElementById('tcursor'),timer,started=false;
 function play(){clearInterval(timer);c.textContent='';o.textContent='';c.after(cur);var i=0,li=0,ch=0;
 timer=setInterval(function(){if(i<cmd.length){c.textContent+=cmd[i++];return}
 cur.remove();o.after(cur);if(li<lines.length){if(ch<lines[li].length){o.textContent+=lines[li][ch++]}else{o.textContent+='\n';li++;ch=0}return}
