@@ -752,12 +752,12 @@ if(body){
  inp.addEventListener('keydown',function(e){
   if(e.key!=='Enter')return;
   inp.dataset.raw=inp.value.trim(); var v=inp.value.trim().toLowerCase(); inp.value='';blk.style.transform='translateX(0)';
-  var msgs={help:'commands: whoami, interests, research, contact, message, clear',whoami:'Seungsoo Han — data analyst for efficient workflows',interests:'quantum algorithms, algorithm design, numerical methods',research:'scroll to Research experience below',contact:'seungsoo.han@stonybrook.edu'};
+  var msgs={help:'commands: whoami, interests, research, contact, message, clear',whoami:'Seungsoo Han — data analyst for efficient workflows',interests:'quantum algorithms, algorithm design, numerical methods',research:'scroll up to Research experience above',contact:'seungsoo.han@stonybrook.edu'};
   function reply(v){
    if(msgs[v])return msgs[v];
    if(/안녕|hello|hi|hey/.test(v))return 'hello. type help to see what I can answer.';
    if(/누구|who/.test(v))return msgs.whoami;
-   if(/연구|research|논문|paper/.test(v))return '3 research papers. see Publications below.';
+   if(/연구|research|논문|paper/.test(v))return '3 research papers. see Publications above.';
    if(/연락|이메일|contact|email/.test(v))return msgs.contact;
    if(/양자|quantum/.test(v))return 'current focus: quantum algorithms for mean estimation.';
    if(/취업|인턴|job|intern/.test(v))return 'seeking data analysis opportunities. contact by email.';
