@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 470" font-family="JetBrains Mono, monospace">
 <rect width="820" height="440" fill="#0B1220"/>
-<text x="410" y="42" text-anchor="middle" fill="#22D3EE" font-size="30" font-weight="700">VALIDATION</text><text x="410" y="68" text-anchor="middle" fill="#93A4BC" font-size="22">Machine learning vs legacy program</text><g transform="translate(0,30)">
+<text x="410" y="42" text-anchor="middle" fill="#22D3EE" font-size="30" font-weight="700">VALIDATION</text><text x="410" y="68" text-anchor="middle" fill="#93A4BC" font-size="22">Machine Learning vs Legacy Program</text><g transform="translate(0,30)">
 <rect x="90" y="60" width="300" height="300" fill="none" stroke="#334155"/>
 <line x1="90" y1="360" x2="390" y2="60" stroke="#E879F9" stroke-dasharray="7 6" stroke-width="2"/>
 <circle cx="206" cy="229" r="4" fill="#22D3EE" fill-opacity=".75"/>
@@ -87,8 +87,8 @@
 <circle cx="269" cy="224" r="4" fill="#22D3EE" fill-opacity=".75"/>
 <circle cx="235" cy="179" r="4" fill="#22D3EE" fill-opacity=".75"/>
 <circle cx="213" cy="231" r="4" fill="#22D3EE" fill-opacity=".75"/>
-<text x="240" y="395" text-anchor="middle" fill="#93A4BC" font-size="15">Machine learning (eV)</text>
-<text x="55" y="210" text-anchor="middle" fill="#93A4BC" font-size="15" transform="rotate(-90 55 210)">Legacy program (eV)</text>
+<text x="240" y="395" text-anchor="middle" fill="#93A4BC" font-size="15">Machine Learning (eV)</text>
+<text x="55" y="210" text-anchor="middle" fill="#93A4BC" font-size="15" transform="rotate(-90 55 210)">Legacy Program (eV)</text>
 <g font-size="18" fill="#C7D5E6">
 <text x="450" y="105">Case 1</text><text x="450" y="185">Case 2</text><text x="450" y="265">Case 3</text>
 </g>
@@ -103,6 +103,6 @@
 <g fill="#FFFFFF" font-size="21" font-weight="700">
 <text x="725" y="105">0.85</text><text x="725" y="185">0.93</text><text x="725" y="265">0.82</text>
 </g>
-<text x="450" y="345" fill="#93A4BC" font-size="15">r shown · ρ = 0.85 / 0.92 / 0.82</text>
-<text x="410" y="425" text-anchor="middle" fill="#64748B" font-size="13">Schematic parity plot. Bars show reported correlations.</text></g>
+<text x="450" y="345" fill="#93A4BC" font-size="15">R Shown · ρ = 0.85 / 0.92 / 0.82</text>
+<text x="410" y="425" text-anchor="middle" fill="#64748B" font-size="13">Schematic Parity Plot. Bars Show Reported Correlations.</text></g>
 </svg>
