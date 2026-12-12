@@ -314,6 +314,8 @@ h3,.tlhead{font-size:1.3rem}
 .term-input{caret-color:#22D3EE}
 
 .termbody{height:16em;overflow-y:auto}.term-input::placeholder{font-size:.78em;color:#64748B}
+
+.term-input{outline:none!important;border:none!important;background:transparent}.termbody{position:relative;padding-bottom:2.2rem}
 </style>
 <meta property="og:image" content="https://upsouthruier.github.io/og.png">
 <meta property="og:image:type" content="image/png">
@@ -627,7 +629,7 @@ if(body){
  line.innerHTML='<span class="prompt">$</span> '; line.style.display='none'; new IntersectionObserver(function(e){if(e[0].isIntersecting){setTimeout(function(){line.style.display=''},4200)}},{threshold:.4}).observe(body);
  var inp=document.createElement('input'); inp.className='term-input'; inp.placeholder=''; inp.setAttribute('aria-label','terminal input');
  line.appendChild(inp);
- var out=document.createElement('pre'); out.id='tuser'; out.style.cssText='color:#9FB6C9;white-space:pre-wrap;margin:.4rem 0 0;font-family:inherit'; body.appendChild(out); body.appendChild(line); var hint=document.createElement('div'); hint.textContent='type help and press Enter'; hint.style.cssText='font-size:.72em;color:#64748B;margin-top:.4rem'; body.appendChild(hint);
+ var out=document.createElement('pre'); out.id='tuser'; out.style.cssText='color:#9FB6C9;white-space:pre-wrap;margin:.4rem 0 0;font-family:inherit'; body.appendChild(out); body.appendChild(line); var hint=document.createElement('div'); hint.textContent='type help and press Enter'; hint.style.cssText='position:absolute;left:1rem;bottom:.55rem;font-size:.72em;color:#64748B'; body.appendChild(hint);
  inp.addEventListener('keydown',function(e){
   if(e.key!=='Enter')return;
   inp.dataset.raw=inp.value.trim(); var v=inp.value.trim().toLowerCase(); inp.value='';
