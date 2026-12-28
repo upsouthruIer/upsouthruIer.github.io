@@ -635,11 +635,42 @@ section{scroll-margin-top:160px}
   <div class="msgguide" id="msgguide" hidden><div class="termbar"><span class="gdot" style="background:#FF5A50"></span><span class="gdot" style="background:#E879F9"></span><span class="gdot" style="background:#334155"></span><em>seungsoo@stonybrook: ~/메시지-보내는-법</em></div><div class="gbody"><ol start="0"><li>Research interests 창 안의 깜빡이는 커서를 터치/클릭하세요</li><li>'message' 명령어를 입력한 뒤 엔터를 누르세요</li><li>이름을 작성한 뒤 엔터를 누르세요</li><li>연락처를 입력하세요 (전화번호/이메일, 엔터를 눌러 건너뛰기도 가능)</li><li>메시지를 입력한 뒤 엔터를 눌러 보내세요</li></ol><p class="gfoot">닫으려면 빨간 단추를 누르세요.</p></div></div>
   <div class="interest-text">
     <div class="interest-item"><h3>평균 추정을 위한 양자 알고리즘</h3>
-    <p>기댓값 추정은 몬테카를로 시뮬레이션부터 위험 추정까지 확률 계산의 핵심입니다. 고전적 표본 추출은 오차 ε에 도달하기 위해 약 1/ε²개의 표본이 필요합니다. 양자 진폭 추정은 약 1/ε회의 질의로 이를 달성할 수 있습니다. 이러한 속도 향상이 성립하는 조건과 그 비용을 이해하고, 포트폴리오 최적화 연구에서 다룬 위험 추정과 파생상품 가격 결정 같은 금융 문제에 적용하는 것이 목표입니다.</p></div>
+    <p>양자컴퓨터가 고전 컴퓨터를 실제로 이길 수 있는 지점이 어디인지, 그리고 그 이유가 무엇인지에 관심이 있습니다. 깔끔한 예는 평균 추정입니다. 정확도 ε에 도달하려면 고전적 표본 추출은 약 1/ε²회의 시도가 필요하지만, 이상적인 양자 진폭 추정은 약 1/ε회면 됩니다. 이 격차는 실재하지만 취약해서, 잡음과 회로 구성 비용까지 셈했을 때 어떤 속도 향상이 살아남는지 배우고 싶습니다.</p></div>
     <div class="interest-item"><h3>알고리즘 설계 및 복잡도 분석</h3>
     <p>질의 복잡도와 표본 복잡도, 그리고 점근적 속도 향상과 실제 하드웨어에서 실행 가능한 수준 사이의 간극을 연구합니다.</p></div>
     <div class="interest-item"><h3>수치 방법 및 과학 컴퓨팅</h3>
     <p>지금까지의 시뮬레이션 및 HPC 연구를 관통하는 주제입니다. 양자 알고리즘에 관한 연구를 아직 출판하거나 완료하지는 않았습니다. 2027년 봄에는 스토니브룩 대학교에서 CSE 330(양자 컴퓨팅 입문)을 청강하고 CSE 639 대학원 양자 컴퓨팅 세미나에 참석할 예정입니다.</p></div>
+  </div>
+<style>
+.noisefig{grid-column:1/-1;margin-top:.5rem}
+.noisefig .figlabel{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font:600 .9rem var(--mono);letter-spacing:.04em;color:#C9C9D2}
+.noisefig .figlabel b{color:#22D3EE;font-size:1.1rem}
+.noisefig input{width:100%;accent-color:var(--red);min-height:44px}
+.noisefig .ticks{display:flex;justify-content:space-between;font:400 .75rem var(--mono);color:#9A9AA6}
+.noisefig .bars{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:end;height:190px;margin:1rem .5rem 0;border-bottom:1px solid rgba(255,255,255,.25)}
+.noisefig .barwrap{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.noisefig .barval{font:700 1rem var(--sans);color:#fff;margin-bottom:.3rem;font-variant-numeric:tabular-nums}
+.noisefig .bar{width:55%;max-width:130px;min-height:2px;transition:height .25s ease}
+.noisefig .bar.random{background:#9A9AA6}
+.noisefig .bar.qaoa{background:#FF5A50}
+.noisefig .barnames{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;text-align:center;font:600 .85rem var(--sans);color:#C9C9D2;margin:.5rem .5rem 0}
+.noisefig .verdict{text-align:center;font-weight:700;margin:.9rem 0 0;min-height:1.6em;color:#fff}
+.noisefig .note{font-size:.78rem;color:#9A9AA6;margin:.4rem 0 0}
+@media(prefers-reduced-motion:reduce){.noisefig .bar{transition:none}}
+</style>
+<div class="noisefig">
+    <p>이를 가까이서 보기 위해 작은 시뮬레이션 프로젝트를 실행했습니다. QAOA로 8개 종목 중 가장 좋은 4개를 고르는 문제입니다(합성 데이터, 시뮬레이션 큐비트 8개). 항상 정확히 네 종목을 유지하는 믹서를 쓰고 잡음이 없을 때, 중간값 실행은 무작위로 네 개를 고르는 것보다 최적 포트폴리오를 약 4배 자주 뽑았습니다. 중간 수준의 탈분극 잡음에서는 이점이 사라졌고, 단순한 고전적 방법이 정답을 정확히 찾았습니다. 여기서 얻은 교훈은 정직한 기준선 비교가 알고리즘 자체만큼 중요하다는 것입니다.</p>
+    <div class="figlabel"><span id="noise-label">층당 큐비트당 잡음 (λ)</span><b id="noise-out">0</b></div>
+    <input type="range" id="noise" min="0" max="6" step="1" value="0" aria-labelledby="noise-label" aria-describedby="noise-cap">
+    <div class="ticks"><span>0</span><span>0.002</span><span>0.005</span><span>0.01</span><span>0.02</span><span>0.05</span><span>0.1</span></div>
+    <div class="bars" role="img" aria-label="한 번의 측정에서 최적 포트폴리오를 뽑을 확률">
+      <div class="barwrap"><div class="barval" id="r-val"></div><div class="bar random" id="r-bar"></div></div>
+      <div class="barwrap"><div class="barval" id="qa-val"></div><div class="bar qaoa" id="qa-bar"></div></div>
+    </div>
+    <div class="barnames"><span>무작위 추측<br>(8개 중 아무 4개)</span><span>QAOA<br>(깊이 3)</span></div>
+    <div class="verdict" id="verdict" aria-live="polite"></div>
+    <p class="cap" id="noise-cap">잡음이 없을 때 QAOA는 추측보다 가장 좋은 4개 종목을 약 4.3배 자주 찾습니다. 잡음을 올려 보세요. 이점이 사라집니다.</p>
+    <p class="note">한 번의 측정에서 최적 포트폴리오를 뽑을 확률입니다. 합성 데이터에 대한 8큐비트 고전 시뮬레이션이며, 무작위 시작 20회의 중간값, XY 믹서, 깊이 p = 3, 잡음 없이 학습한 각도, 단순 탈분극 잡음 모형을 사용했습니다.</p>
   </div>
 <div style="grid-column:1/-1"><h2>개인 프로젝트</h2><h3>로컬 AI 비서</h3><div class="project-grid"><div><p>오프라인 환경에서 작동하는 개인 AI 비서로, 단일 Mac(Apple M4 Pro, 24GB)에서 구축 중에 있습니다. 대화, 일정 관리, 연구 지원 및 자체 코드 검토 기능을 수행하기 위해 개발 중이며 오픈소스인 Ollama와 Qwen을 사용합니다. 빠른 모델은 요청을 처리하고, 양자화로 압축된 큰 모델은 상황에 맞춰 더 심층적인 답변을 제공합니다.</p><p>작업 수행 중 발생하는 소형 모델들의 연산 시간, 답변 정확도 같은 한계를 시스템 설계로 보완하는 것이 이 프로젝트의 주요 목적입니다. 이를 위해 기존 연구 논문을 참고하고 인공지능 에이전트를 활용해 성능 개선 및 검증을 수행 중입니다. 이 프로젝트로 인해 시스템 질문에 3분 이내 답변률은 0/3에서 3/3으로, 명령 이해율은 9/18에서 18/18로 개선되었습니다. 또한 내용이 많은 외부 AI의 피드백은 학습 가능 단위로 분할되어 학습하도록 하였으며, 학습 내용을 로컬 저장소에 저장하고 있습니다.</p><p>단일 기기에서의 한계 또한 직접 측정했습니다. 24GB 용량에서는 27B 모델에 3비트 양자화가 필요하며, 두 모델을 동시에 로드할 수 없고, 긴 컨텍스트는 CPU 연산으로 이어집니다. 이 프로젝트의 다음 단계는 더 크고 양자화 정도가 낮은 모델을 위해 GPU와 노드 전반에 걸쳐 텐서 및 파이프라인 병렬 처리를 구현하는 것입니다.</p></div><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400" preserveAspectRatio="none"><rect width="500" height="400" fill="#070B14"/><text x="250" y="34" fill="#22D3EE" text-anchor="middle" font-family="monospace" font-size="22" font-weight="700">개선 결과</text><text x="125" y="68" fill="#22D3EE" text-anchor="middle" font-family="monospace" font-size="14">제한 시간 내 답변</text><text x="375" y="68" fill="#E879F9" text-anchor="middle" font-family="monospace" font-size="14">명령 이해</text><rect x="70" y="92" width="50" height="210" fill="#1E293B"/><rect x="140" y="92" width="50" height="210" fill="#1E293B"/><rect x="140" y="92" width="50" height="210" fill="#22D3EE"/><rect x="320" y="92" width="50" height="210" fill="#1E293B"/><rect x="320" y="197" width="50" height="105" fill="#E879F9" opacity=".6"/><rect x="390" y="92" width="50" height="210" fill="#1E293B"/><rect x="390" y="92" width="50" height="210" fill="#E879F9"/><text x="250" y="374" fill="#94A3B8" text-anchor="middle" font-family="monospace">개선 전 / 개선 후</text><text x="95" y="332" fill="#fff" text-anchor="middle" font-family="monospace">0/3</text><text x="165" y="332" fill="#fff" text-anchor="middle" font-family="monospace">3/3</text><text x="345" y="332" fill="#fff" text-anchor="middle" font-family="monospace">9/18</text><text x="415" y="332" fill="#fff" text-anchor="middle" font-family="monospace">18/18</text></svg>
 </div></div></div>
@@ -762,5 +793,32 @@ if(body){
 }
 })();</script>
 <script>(function(){var g=document.querySelector('.project-grid');if(!g||g.children.length<2)return;var txt=g.children[0],fig=g.children[1],svg=fig.querySelector('svg');if(!svg)return;svg.style.display='block';svg.style.margin='0 auto';function fit(){if(window.innerWidth<=800){svg.style.width='100%';svg.style.height='auto';return}var ps=txt.querySelectorAll('p');if(!ps.length)return;var h=ps[ps.length-1].getBoundingClientRect().bottom-ps[0].getBoundingClientRect().top;svg.style.width='100%';svg.style.height=h+'px'}window.addEventListener('resize',fit);window.addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);fit()})();</script>
-<script>(function(){var b=document.getElementById('tguide'),g=document.getElementById('msgguide');if(!b||!g)return;var plot=document.querySelector('#interests .plot'),wrap=g.parentElement,wasMax=false;function place(){var wr=wrap.getBoundingClientRect(),pr=plot.getBoundingClientRect();g.style.left=(pr.left-wr.left)+'px';g.style.top=(pr.top-wr.top)+'px';g.style.width=pr.width+'px';g.style.height=pr.height+'px'}function clearPos(){g.style.left=g.style.top=g.style.width=g.style.height=''}function maximize(){g.classList.remove('minimized');g.classList.toggle('maximized');wasMax=g.classList.contains('maximized');if(wasMax)clearPos();else place()}b.addEventListener('click',function(){g.classList.remove('maximized','minimized');wasMax=false;place();g.hidden=false;b.blur()});var dots=g.querySelectorAll('.termbar span');dots.forEach(function(d,i){d.classList.add('winbtn');d.title=['close','minimize','maximize'][i]||'';d.addEventListener('click',function(){if(i===0){g.classList.remove('maximized','minimized');wasMax=false;g.hidden=true}else if(i===1){var was=g.classList.contains('maximized');g.classList.remove('maximized');wasMax=false;if(was){g.classList.add('minimized');place();g.style.height='auto'}else{g.classList.toggle('minimized');if(g.classList.contains('minimized')){place();g.style.height='auto'}else place()}}else maximize();d.blur()})});g.querySelector('.termbar').addEventListener('dblclick',function(e){if(e.target.closest('span'))return;maximize()});document.addEventListener('keydown',function(e){if(e.key!=='Escape'||g.hidden)return;if(wasMax){wasMax=false;place()}else g.hidden=true});var lastW=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth===lastW)return;lastW=window.innerWidth;if(!g.hidden&&!g.classList.contains('maximized')){place();if(g.classList.contains('minimized'))g.style.height='auto'}})})();</script></body>
+<script>(function(){var b=document.getElementById('tguide'),g=document.getElementById('msgguide');if(!b||!g)return;var plot=document.querySelector('#interests .plot'),wrap=g.parentElement,wasMax=false;function place(){var wr=wrap.getBoundingClientRect(),pr=plot.getBoundingClientRect();g.style.left=(pr.left-wr.left)+'px';g.style.top=(pr.top-wr.top)+'px';g.style.width=pr.width+'px';g.style.height=pr.height+'px'}function clearPos(){g.style.left=g.style.top=g.style.width=g.style.height=''}function maximize(){g.classList.remove('minimized');g.classList.toggle('maximized');wasMax=g.classList.contains('maximized');if(wasMax)clearPos();else place()}b.addEventListener('click',function(){g.classList.remove('maximized','minimized');wasMax=false;place();g.hidden=false;b.blur()});var dots=g.querySelectorAll('.termbar span');dots.forEach(function(d,i){d.classList.add('winbtn');d.title=['close','minimize','maximize'][i]||'';d.addEventListener('click',function(){if(i===0){g.classList.remove('maximized','minimized');wasMax=false;g.hidden=true}else if(i===1){var was=g.classList.contains('maximized');g.classList.remove('maximized');wasMax=false;if(was){g.classList.add('minimized');place();g.style.height='auto'}else{g.classList.toggle('minimized');if(g.classList.contains('minimized')){place();g.style.height='auto'}else place()}}else maximize();d.blur()})});g.querySelector('.termbar').addEventListener('dblclick',function(e){if(e.target.closest('span'))return;maximize()});document.addEventListener('keydown',function(e){if(e.key!=='Escape'||g.hidden)return;if(wasMax){wasMax=false;place()}else g.hidden=true});var lastW=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth===lastW)return;lastW=window.innerWidth;if(!g.hidden&&!g.classList.contains('maximized')){place();if(g.classList.contains('minimized'))g.style.height='auto'}})})();</script><script>
+(function(){
+  var lam=["0","0.002","0.005","0.01","0.02","0.05","0.1"];
+  var qaoa=[0.06077,0.05654,0.05083,0.04279,0.03097,0.01400,0.00626];
+  var random=1/70, top=0.07;
+  var noise=document.getElementById("noise");
+  if(!noise)return;
+  var ko=document.documentElement.lang.indexOf("ko")===0;
+  function pct(p){return (100*p).toFixed(1)+"%"}
+  function draw(){
+    var i=+noise.value,q=qaoa[i],ratio=q/random;
+    document.getElementById("noise-out").textContent=lam[i];
+    document.getElementById("r-bar").style.height=(100*random/top)+"%";
+    document.getElementById("qa-bar").style.height=(100*q/top)+"%";
+    document.getElementById("r-val").textContent=pct(random);
+    document.getElementById("qa-val").textContent=pct(q);
+    var v;
+    if(ratio>=1.15)v=ko?("QAOA가 추측보다 약 "+ratio.toFixed(1)+"배 자주 찾습니다."):("QAOA finds it about "+ratio.toFixed(1)+"× more often than guessing.");
+    else if(ratio>=0.85)v=ko?"이점이 사라졌습니다.":"The advantage is gone.";
+    else v=ko?"이점이 사라졌습니다. 이제 QAOA가 추측보다 못합니다.":"The advantage is gone: QAOA now does worse than guessing.";
+    document.getElementById("verdict").textContent=v;
+    noise.setAttribute("aria-valuetext","lambda "+lam[i]);
+  }
+  noise.addEventListener("input",draw);
+  draw();
+})();
+</script>
+</body>
 </html>
