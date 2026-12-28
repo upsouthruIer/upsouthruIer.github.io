@@ -661,7 +661,8 @@ section{scroll-margin-top:160px}
     <p>지금까지의 시뮬레이션 및 HPC 연구를 관통하는 주제입니다. 양자 알고리즘에 관한 연구를 아직 출판하거나 완료하지는 않았습니다. 2027년 봄에는 스토니브룩 대학교에서 CSE 330(양자 컴퓨팅 입문)을 청강하고 CSE 639 대학원 양자 컴퓨팅 세미나에 참석할 예정입니다.</p></div>
   </div>
 <div class="qaoafig">
-    <p>이를 가까이에서 보기 위해 작은 시뮬레이션 프로젝트를 실행했습니다. QAOA로 8개 종목 중 가장 좋은 4개를 고르는 문제입니다(합성 데이터, 시뮬레이션 큐비트 8개). 항상 정확히 네 종목을 유지하는 믹서를 쓰고 잡음이 없을 때는 중앙값 실행이 무작위 선택보다 최적 포트폴리오를 약 4배 자주 뽑았지만, 중간 수준의 depolarizing 잡음에서는 이점이 사라졌고, 간단한 고전적 방법이 답을 정확히 찾았습니다. 여기서 얻은 교훈은 정직한 기준선이 알고리즘만큼 중요하다는 것입니다.</p>
+    <h3>잡음을 고려한 QAOA 포트폴리오 선택</h3>
+    <p>이를 가까이에서 보기 위해 작은 시뮬레이션 프로젝트를 실행했습니다. QAOA로 8개 종목 중 가장 좋은 4개를 고르는 문제입니다(합성 데이터, 시뮬레이션 큐비트 8개). QAOA(Quantum Approximate Optimization Algorithm)는 많은 조합 가운데 좋은 조합을 찾기 위한 양자 알고리즘입니다. 양자 회로로 후보 조합들을 준비하고, 고전 컴퓨터로 회로 설정을 반복 조정해 더 좋은 조합이 측정될 확률을 높입니다. 항상 정확히 네 종목을 유지하는 믹서를 쓰고 잡음이 없을 때는 중앙값 실행이 무작위 선택보다 최적 포트폴리오를 약 4배 자주 뽑았지만, 중간 수준의 depolarizing 잡음에서는 이점이 사라졌고, 간단한 고전적 방법이 답을 정확히 찾았습니다. 여기서 얻은 교훈은 정직한 기준선이 알고리즘만큼 중요하다는 것입니다.</p>
     <div class="fig-label"><span id="noise-label">층당 큐비트당 잡음 (λ)</span><b id="noise-out">0</b></div>
     <input type="range" id="noise" min="0" max="6" step="1" value="0" aria-labelledby="noise-label" aria-describedby="noise-cap">
     <div class="ticks"><span>0</span><span>0.002</span><span>0.005</span><span>0.01</span><span>0.02</span><span>0.05</span><span>0.1</span></div>
