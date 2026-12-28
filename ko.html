@@ -422,8 +422,9 @@ section{scroll-margin-top:160px}
 #contact p{text-align:left}
 .projrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:stretch}
 .projrow .qaoafig{margin:0;grid-column:auto;display:flex;flex-direction:column;height:100%;box-sizing:border-box;align-self:stretch}
-.projrow .fig-label{margin-top:auto;padding-top:1rem}
-.projrow .project-grid{flex:1}
+.projrow .fig-label{margin-top:1rem}
+.projrow .project-grid{flex:none}
+.projrow .localchart{margin-top:1rem}
 .projrow .project-grid{grid-template-columns:1fr;gap:1.2rem}
 .localchart{font-family:var(--sans)}
 .localchart .lc-title{text-align:center;color:#22D3EE;font-weight:700;letter-spacing:.08em;margin:.2rem 0 1rem}
@@ -441,7 +442,7 @@ section{scroll-margin-top:160px}
 .qaoafig .fig-label b{color:#22D3EE;font-size:.95rem}
 .qaoafig input[type=range]{width:100%;accent-color:#22D3EE;height:22px;margin:0}
 .qaoafig .ticks{display:flex;justify-content:space-between;font:400 .7rem var(--mono);color:var(--mute)}
-.qaoafig .bars{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;height:175px;max-width:100%;margin:.55rem auto 0;border-bottom:1px solid var(--line)}
+.qaoafig .bars{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;height:140px;max-width:100%;margin:.55rem auto 0;border-bottom:1px solid var(--line)}
 .qaoafig .bar-wrap{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
 .qaoafig .bar-val{font:700 .85rem var(--sans);color:var(--white);margin-bottom:3px}
 .qaoafig .bar{width:64px;max-width:80%;border-radius:0;transition:height .25s ease;min-height:2px}
@@ -688,7 +689,7 @@ section{scroll-margin-top:160px}
     <h3>잡음을 고려한 QAOA 포트폴리오 선택</h3>
     <span class="projtag">연결 분야: 양자 알고리즘 / 알고리즘 설계 및 복잡도 분석</span>
     <p>이를 가까이에서 보기 위해 작은 시뮬레이션 프로젝트를 실행했습니다. QAOA로 8개 종목 중 가장 좋은 4개를 고르는 문제입니다(합성 데이터, 시뮬레이션 큐비트 8개). QAOA(Quantum Approximate Optimization Algorithm)는 많은 조합 가운데 좋은 조합을 찾기 위한 양자 알고리즘입니다. 양자 회로로 후보 조합들을 준비하고, 고전 컴퓨터로 회로 설정을 반복 조정해 더 좋은 조합이 측정될 확률을 높입니다. 항상 정확히 네 종목을 유지하는 믹서를 쓰고 잡음이 없을 때는 중앙값 실행이 무작위 선택보다 최적 포트폴리오를 약 4배 자주 뽑았지만, 중간 수준의 depolarizing 잡음에서는 이점이 사라졌고, 간단한 고전적 방법이 답을 정확히 찾았습니다. 여기서 얻은 교훈은 정직한 기준선이 알고리즘만큼 중요하다는 것입니다.</p>
-    <div class="lc-title" style="text-align:center;color:#22D3EE;font-weight:700;letter-spacing:.08em;font-family:var(--sans);margin-top:auto;padding-top:1rem">잡음 민감도</div><div class="fig-label" style="margin-top:.6rem"><span id="noise-label">층당 큐비트당 잡음 (λ)</span><b id="noise-out">0</b></div>
+    <div class="lc-title" style="text-align:center;color:#22D3EE;font-weight:700;letter-spacing:.08em;font-family:var(--sans);margin-top:1rem">잡음 민감도</div><div class="fig-label" style="margin-top:.6rem"><span id="noise-label">층당 큐비트당 잡음 (λ)</span><b id="noise-out">0</b></div>
     <input type="range" id="noise" min="0" max="6" step="1" value="0" aria-labelledby="noise-label" aria-describedby="noise-cap">
     <div class="ticks"><span>0</span><span>0.002</span><span>0.005</span><span>0.01</span><span>0.02</span><span>0.05</span><span>0.1</span></div>
     <div class="bars" role="img" aria-label="한 번의 측정에서 최적 포트폴리오를 뽑을 확률">

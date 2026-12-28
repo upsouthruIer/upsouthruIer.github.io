@@ -423,8 +423,9 @@ section{scroll-margin-top:160px}
 #contact p{text-align:left}
 .projrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:stretch}
 .projrow .qaoafig{margin:0;grid-column:auto;display:flex;flex-direction:column;height:100%;box-sizing:border-box;align-self:stretch}
-.projrow .fig-label{margin-top:auto;padding-top:1rem}
-.projrow .project-grid{flex:1}
+.projrow .fig-label{margin-top:1rem}
+.projrow .project-grid{flex:none}
+.projrow .localchart{margin-top:1rem}
 .projrow .project-grid{grid-template-columns:1fr;gap:1.2rem}
 .localchart{font-family:var(--sans)}
 .localchart .lc-title{text-align:center;color:#22D3EE;font-weight:700;letter-spacing:.08em;margin:.2rem 0 1rem}
@@ -442,7 +443,7 @@ section{scroll-margin-top:160px}
 .qaoafig .fig-label b{color:#22D3EE;font-size:.95rem}
 .qaoafig input[type=range]{width:100%;accent-color:#22D3EE;height:22px;margin:0}
 .qaoafig .ticks{display:flex;justify-content:space-between;font:400 .7rem var(--mono);color:var(--mute)}
-.qaoafig .bars{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;height:175px;max-width:100%;margin:.55rem auto 0;border-bottom:1px solid var(--line)}
+.qaoafig .bars{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;height:140px;max-width:100%;margin:.55rem auto 0;border-bottom:1px solid var(--line)}
 .qaoafig .bar-wrap{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
 .qaoafig .bar-val{font:700 .85rem var(--sans);color:var(--white);margin-bottom:3px}
 .qaoafig .bar{width:64px;max-width:80%;border-radius:0;transition:height .25s ease;min-height:2px}
@@ -688,7 +689,7 @@ numerical-methods --scientific-computing</pre></div><div class="termbtns"><butto
     <h3>Noise-aware QAOA portfolio selection</h3>
      <span class="projtag">Related: Quantum algorithms / Algorithm design and complexity analysis</span>
     <p>To see this up close, I ran a small simulation project using QAOA to choose the best 4 of 8 stocks (synthetic data, 8 simulated qubits). QAOA (Quantum Approximate Optimization Algorithm) is a quantum algorithm for finding a good combination among many possibilities: a quantum circuit prepares candidate combinations, and a classical computer repeatedly adjusts the circuit settings so that better combinations become more likely to be measured. With a mixer that always keeps exactly four stocks and no noise, the median run drew the optimal portfolio about 4 times more often than a random pick of four; under moderate depolarizing noise the advantage disappeared, and a simple classical method found the answer exactly. The lesson I took away is that honest baselines matter as much as the algorithm.</p>
-    <div class="lc-title" style="text-align:center;color:#22D3EE;font-weight:700;letter-spacing:.08em;font-family:var(--sans);margin-top:auto;padding-top:1rem">NOISE SENSITIVITY</div><div class="fig-label" style="margin-top:.6rem"><span id="noise-label">Noise per qubit per layer (λ)</span><b id="noise-out">0</b></div>
+    <div class="lc-title" style="text-align:center;color:#22D3EE;font-weight:700;letter-spacing:.08em;font-family:var(--sans);margin-top:1rem">NOISE SENSITIVITY</div><div class="fig-label" style="margin-top:.6rem"><span id="noise-label">Noise per qubit per layer (λ)</span><b id="noise-out">0</b></div>
     <input type="range" id="noise" min="0" max="6" step="1" value="0" aria-labelledby="noise-label" aria-describedby="noise-cap">
     <div class="ticks"><span>0</span><span>0.002</span><span>0.005</span><span>0.01</span><span>0.02</span><span>0.05</span><span>0.1</span></div>
     <div class="bars" role="img" aria-label="Chance of drawing the best portfolio in one measurement">
