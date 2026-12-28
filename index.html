@@ -421,6 +421,10 @@ section{scroll-margin-top:160px}
 .qaoafig p{margin:0 0 .9rem;line-height:1.6}
 .qaoafig>p{max-width:none}
 #contact p{text-align:left}
+.projrow{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+.projrow .qaoafig{margin-bottom:0}
+.projrow .project-grid{grid-template-columns:1fr;gap:1.2rem}
+@media(max-width:900px){.projrow{grid-template-columns:1fr}}
 .qaoafig:has(.bars){padding:.9rem 1rem .8rem}
 .qaoafig:has(.bars)>p{margin-bottom:.6rem}
 .qaoafig .fig-label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:600 .8rem var(--sans);color:var(--mute);margin-bottom:.15rem}
@@ -668,6 +672,7 @@ numerical-methods --scientific-computing</pre></div><div class="termbtns"><butto
     <p>The thread through my simulation and HPC work so far. I have not yet published or completed research on quantum algorithms. In Spring 2027 I will audit CSE 330 (Introduction to Quantum Computing) and sit in on the CSE 639 graduate Quantum Computing seminar at Stony Brook. In the AI work below, a local AI agent project, I measure how model size, quantization, memory, and response time trade off within the limits of a single machine, and how parallel computing across GPUs and nodes could relax those limits.</p></div>
   </div>
 <div style="grid-column:1/-1"><h2>Personal Project</h2>
+<div class="projrow">
 <div class="qaoafig" style="margin-top:0;margin-bottom:2rem">
     <h3>Noise-aware QAOA portfolio selection</h3>
      <span class="projtag">Related: Quantum algorithms / Algorithm design and complexity analysis</span>
@@ -688,7 +693,7 @@ numerical-methods --scientific-computing</pre></div><div class="termbtns"><butto
 <h3>Local AI assistant</h3>
      <span class="projtag">Related: Numerical methods and scientific computing</span><div class="project-grid"><div><p>A personal AI assistant running offline on a single Mac (Apple M4 Pro, 24GB), in development for conversation, scheduling, research support, and self code review, using open-source Ollama and Qwen. A fast model handles requests, and a larger quantized model provides deeper answers when needed. Development is version-controlled with Git.</p><p>The main goal is to offset small-model limits in computation time and answer accuracy through system design, drawing on existing research and using AI agents for performance improvement and verification. System questions answered within three minutes improved from 0/3 to 3/3, and command understanding from 9/18 to 18/18. Lengthy external AI feedback is split into learnable units and stored locally.</p><p>Single-device limits were measured directly. 24GB requires 3-bit quantization for the 27B model, both models cannot be loaded at once, and long context leads to CPU computation. The next step is tensor and pipeline parallelism across GPUs and nodes for larger, less quantized models.</p></div><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400" preserveAspectRatio="none"><rect width="500" height="400" fill="#070B14"/><text x="250" y="34" fill="#22D3EE" text-anchor="middle" font-family="Titillium Web, Noto Sans KR, Segoe UI, system-ui, sans-serif" font-size="22" font-weight="700">IMPROVEMENT RESULTS</text><text x="125" y="68" fill="#22D3EE" text-anchor="middle" font-family="Titillium Web, Noto Sans KR, Segoe UI, system-ui, sans-serif" font-size="14">Answered Within Time Limit</text><text x="375" y="68" fill="#E879F9" text-anchor="middle" font-family="Titillium Web, Noto Sans KR, Segoe UI, system-ui, sans-serif" font-size="14">Command Understanding</text><rect x="70" y="92" width="50" height="210" fill="#1E293B"/><rect x="140" y="92" width="50" height="210" fill="#1E293B"/><rect x="140" y="92" width="50" height="210" fill="#22D3EE"/><rect x="320" y="92" width="50" height="210" fill="#1E293B"/><rect x="320" y="197" width="50" height="105" fill="#E879F9" opacity=".6"/><rect x="390" y="92" width="50" height="210" fill="#1E293B"/><rect x="390" y="92" width="50" height="210" fill="#E879F9"/><text x="250" y="374" fill="#94A3B8" text-anchor="middle" font-family="Titillium Web, Noto Sans KR, Segoe UI, system-ui, sans-serif">Before improvement / After improvement</text><text x="95" y="332" fill="#fff" text-anchor="middle" font-family="Titillium Web, Noto Sans KR, Segoe UI, system-ui, sans-serif">0/3</text><text x="165" y="332" fill="#fff" text-anchor="middle" font-family="Titillium Web, Noto Sans KR, Segoe UI, system-ui, sans-serif">3/3</text><text x="345" y="332" fill="#fff" text-anchor="middle" font-family="Titillium Web, Noto Sans KR, Segoe UI, system-ui, sans-serif">9/18</text><text x="415" y="332" fill="#fff" text-anchor="middle" font-family="Titillium Web, Noto Sans KR, Segoe UI, system-ui, sans-serif">18/18</text></svg>
 </div></div></div>
-  </div></div></section>
+  </div></div></div></section>
 
 <section class="sec dark split" id="contact" style="border-top:3px solid var(--red)"><div class="in two">
   <div>
