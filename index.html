@@ -430,7 +430,7 @@ section{scroll-margin-top:160px}
 .localchart{font-family:var(--sans)}
 .localchart .lc-title{text-align:center;color:#22D3EE;font-weight:700;letter-spacing:.08em;margin:.2rem 0 1rem}
 .localchart .lc-groups{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
-.localchart .lc-pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:end;height:105px;border-bottom:1px solid var(--line)}
+.localchart .lc-pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:end;height:230px;border-bottom:1px solid var(--line)}
 .localchart .lc-barwrap{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
 .localchart .lc-val{font-weight:700;color:var(--white);margin-bottom:4px}
 .localchart .lc-bar{width:64px;max-width:80%}
@@ -704,8 +704,8 @@ numerical-methods --scientific-computing</pre></div><div class="termbtns"><butto
 <div class="qaoafig" style="margin-top:0">
 <h3>Local AI assistant</h3>
      <span class="projtag">Related: Numerical methods and scientific computing</span><div class="project-grid"><div><p>A personal AI assistant running offline on a single Mac (Apple M4 Pro, 24GB), in development for conversation, scheduling, research support, and self code review, using open-source Ollama and Qwen. A fast model handles requests, and a larger quantized model provides deeper answers when needed. Development is version-controlled with Git.</p><p>The main goal is to offset small-model limits in computation time and answer accuracy through system design, drawing on existing research and using AI agents for performance improvement and verification. System questions answered within three minutes improved from 0/3 to 3/3, and command understanding from 9/18 to 18/18. Lengthy external AI feedback is split into learnable units and stored locally.</p><p>Single-device limits were measured directly. 24GB requires 3-bit quantization for the 27B model, both models cannot be loaded at once, and long context leads to CPU computation. The next step is tensor and pipeline parallelism across GPUs and nodes for larger, less quantized models.</p></div><div><div class="localchart"><div class="lc-title">IMPROVEMENT RESULTS</div><div class="lc-groups">
-<div><div class="lc-pair"><div class="lc-barwrap"><div class="lc-val">0/3</div><div class="lc-bar" style="height:4px;background:#1E293B"></div></div><div class="lc-barwrap"><div class="lc-val">3/3</div><div class="lc-bar" style="height:78px;background:#22D3EE"></div></div></div><div class="lc-name" style="color:#22D3EE">Answered Within Time Limit</div></div>
-<div><div class="lc-pair"><div class="lc-barwrap"><div class="lc-val">9/18</div><div class="lc-bar" style="height:39px;background:#E879F9;opacity:.55"></div></div><div class="lc-barwrap"><div class="lc-val">18/18</div><div class="lc-bar" style="height:78px;background:#E879F9"></div></div></div><div class="lc-name" style="color:#E879F9">Command Understanding</div></div>
+<div><div class="lc-pair"><div class="lc-barwrap"><div class="lc-val">0/3</div><div class="lc-bar" style="height:4px;background:#1E293B"></div></div><div class="lc-barwrap"><div class="lc-val">3/3</div><div class="lc-bar" style="height:200px;background:#22D3EE"></div></div></div><div class="lc-name" style="color:#22D3EE">Answered Within Time Limit</div></div>
+<div><div class="lc-pair"><div class="lc-barwrap"><div class="lc-val">9/18</div><div class="lc-bar" style="height:100px;background:#E879F9;opacity:.55"></div></div><div class="lc-barwrap"><div class="lc-val">18/18</div><div class="lc-bar" style="height:200px;background:#E879F9"></div></div></div><div class="lc-name" style="color:#E879F9">Command Understanding</div></div>
 </div><div class="lc-legend">Before improvement / After improvement</div></div>
 </div></div></div>
   </div></div></div></section>
