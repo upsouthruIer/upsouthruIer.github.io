@@ -429,7 +429,7 @@ section{scroll-margin-top:160px}
 .localchart{font-family:var(--sans)}
 .localchart .lc-title{text-align:center;color:#22D3EE;font-weight:700;letter-spacing:.08em;margin:.2rem 0 1rem}
 .localchart .lc-groups{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
-.localchart .lc-pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:end;height:140px;border-bottom:1px solid var(--line)}
+.localchart .lc-pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:end;height:105px;border-bottom:1px solid var(--line)}
 .localchart .lc-barwrap{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
 .localchart .lc-val{font-weight:700;color:var(--white);margin-bottom:4px}
 .localchart .lc-bar{width:64px;max-width:80%}
@@ -442,13 +442,13 @@ section{scroll-margin-top:160px}
 .qaoafig .fig-label b{color:#22D3EE;font-size:.95rem}
 .qaoafig input[type=range]{width:100%;accent-color:#22D3EE;height:22px;margin:0}
 .qaoafig .ticks{display:flex;justify-content:space-between;font:400 .7rem var(--mono);color:var(--mute)}
-.qaoafig .bars{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;height:120px;max-width:520px;margin:.55rem auto 0;border-bottom:1px solid var(--line)}
+.qaoafig .bars{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;height:175px;max-width:100%;margin:.55rem auto 0;border-bottom:1px solid var(--line)}
 .qaoafig .bar-wrap{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
 .qaoafig .bar-val{font:700 .85rem var(--sans);color:var(--white);margin-bottom:3px}
-.qaoafig .bar{width:56%;max-width:84px;border-radius:0;transition:height .25s ease;min-height:2px}
+.qaoafig .bar{width:64px;max-width:80%;border-radius:0;transition:height .25s ease;min-height:2px}
 .qaoafig .bar.random{background:#9A9AA6}
 .qaoafig .bar.qaoa{background:#22D3EE}
-.qaoafig .bar-names{display:grid;grid-template-columns:1fr 1fr;gap:40px;text-align:center;font:400 .8rem var(--sans);color:var(--mute);max-width:520px;margin:.3rem auto 0}
+.qaoafig .bar-names{display:grid;grid-template-columns:1fr 1fr;gap:40px;text-align:center;font:400 .8rem var(--sans);color:var(--mute);max-width:100%;margin:.3rem auto 0}
 .qaoafig .verdict{text-align:center;font-weight:700;font-size:.95rem;color:var(--white);margin:.55rem 0 .2rem;min-height:1.5em}
 .qaoafig:has(.bars) .caption{font-size:.9rem;line-height:1.5;color:var(--mute);margin:.4rem 0 0}
 .qaoafig:has(.bars) .note{font-size:.78rem;line-height:1.5;color:var(--mute);margin:.25rem 0 0}
@@ -688,7 +688,7 @@ numerical-methods --scientific-computing</pre></div><div class="termbtns"><butto
     <h3>Noise-aware QAOA portfolio selection</h3>
      <span class="projtag">Related: Quantum algorithms / Algorithm design and complexity analysis</span>
     <p>To see this up close, I ran a small simulation project using QAOA to choose the best 4 of 8 stocks (synthetic data, 8 simulated qubits). QAOA (Quantum Approximate Optimization Algorithm) is a quantum algorithm for finding a good combination among many possibilities: a quantum circuit prepares candidate combinations, and a classical computer repeatedly adjusts the circuit settings so that better combinations become more likely to be measured. With a mixer that always keeps exactly four stocks and no noise, the median run drew the optimal portfolio about 4 times more often than a random pick of four; under moderate depolarizing noise the advantage disappeared, and a simple classical method found the answer exactly. The lesson I took away is that honest baselines matter as much as the algorithm.</p>
-    <div class="fig-label"><span id="noise-label">Noise per qubit per layer (λ)</span><b id="noise-out">0</b></div>
+    <div class="lc-title" style="text-align:center;color:#22D3EE;font-weight:700;letter-spacing:.08em;font-family:var(--sans);margin-top:auto;padding-top:1rem">NOISE SENSITIVITY</div><div class="fig-label" style="margin-top:.6rem"><span id="noise-label">Noise per qubit per layer (λ)</span><b id="noise-out">0</b></div>
     <input type="range" id="noise" min="0" max="6" step="1" value="0" aria-labelledby="noise-label" aria-describedby="noise-cap">
     <div class="ticks"><span>0</span><span>0.002</span><span>0.005</span><span>0.01</span><span>0.02</span><span>0.05</span><span>0.1</span></div>
     <div class="bars" role="img" aria-label="Chance of drawing the best portfolio in one measurement">
@@ -703,8 +703,8 @@ numerical-methods --scientific-computing</pre></div><div class="termbtns"><butto
 <div class="qaoafig" style="margin-top:0">
 <h3>Local AI assistant</h3>
      <span class="projtag">Related: Numerical methods and scientific computing</span><div class="project-grid"><div><p>A personal AI assistant running offline on a single Mac (Apple M4 Pro, 24GB), in development for conversation, scheduling, research support, and self code review, using open-source Ollama and Qwen. A fast model handles requests, and a larger quantized model provides deeper answers when needed. Development is version-controlled with Git.</p><p>The main goal is to offset small-model limits in computation time and answer accuracy through system design, drawing on existing research and using AI agents for performance improvement and verification. System questions answered within three minutes improved from 0/3 to 3/3, and command understanding from 9/18 to 18/18. Lengthy external AI feedback is split into learnable units and stored locally.</p><p>Single-device limits were measured directly. 24GB requires 3-bit quantization for the 27B model, both models cannot be loaded at once, and long context leads to CPU computation. The next step is tensor and pipeline parallelism across GPUs and nodes for larger, less quantized models.</p></div><div><div class="localchart"><div class="lc-title">IMPROVEMENT RESULTS</div><div class="lc-groups">
-<div><div class="lc-pair"><div class="lc-barwrap"><div class="lc-val">0/3</div><div class="lc-bar" style="height:4px;background:#1E293B"></div></div><div class="lc-barwrap"><div class="lc-val">3/3</div><div class="lc-bar" style="height:110px;background:#22D3EE"></div></div></div><div class="lc-name" style="color:#22D3EE">Answered Within Time Limit</div></div>
-<div><div class="lc-pair"><div class="lc-barwrap"><div class="lc-val">9/18</div><div class="lc-bar" style="height:55px;background:#E879F9;opacity:.55"></div></div><div class="lc-barwrap"><div class="lc-val">18/18</div><div class="lc-bar" style="height:110px;background:#E879F9"></div></div></div><div class="lc-name" style="color:#E879F9">Command Understanding</div></div>
+<div><div class="lc-pair"><div class="lc-barwrap"><div class="lc-val">0/3</div><div class="lc-bar" style="height:4px;background:#1E293B"></div></div><div class="lc-barwrap"><div class="lc-val">3/3</div><div class="lc-bar" style="height:78px;background:#22D3EE"></div></div></div><div class="lc-name" style="color:#22D3EE">Answered Within Time Limit</div></div>
+<div><div class="lc-pair"><div class="lc-barwrap"><div class="lc-val">9/18</div><div class="lc-bar" style="height:39px;background:#E879F9;opacity:.55"></div></div><div class="lc-barwrap"><div class="lc-val">18/18</div><div class="lc-bar" style="height:78px;background:#E879F9"></div></div></div><div class="lc-name" style="color:#E879F9">Command Understanding</div></div>
 </div><div class="lc-legend">Before improvement / After improvement</div></div>
 </div></div></div>
   </div></div></div></section>
