@@ -426,16 +426,18 @@ section{scroll-margin-top:160px}
 .qaoafig .fig-label b{color:#22D3EE;font-size:.95rem}
 .qaoafig input[type=range]{width:100%;accent-color:#22D3EE;height:22px;margin:0}
 .qaoafig .ticks{display:flex;justify-content:space-between;font:400 .7rem var(--mono);color:var(--mute)}
-.qaoafig .bars{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;height:120px;max-width:520px;margin:.55rem auto 0;border-bottom:1px solid var(--line)}
+.qaoafig .bars{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;height:120px;max-width:520px;margin:.55rem auto 0;border-bottom:1px solid var(--line)}
 .qaoafig .bar-wrap{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
 .qaoafig .bar-val{font:700 .85rem var(--sans);color:var(--white);margin-bottom:3px}
 .qaoafig .bar{width:56%;max-width:84px;border-radius:0;transition:height .25s ease;min-height:2px}
 .qaoafig .bar.random{background:#9A9AA6}
 .qaoafig .bar.qaoa{background:#22D3EE}
-.qaoafig .bar-names{display:grid;grid-template-columns:1fr 1fr;gap:56px;text-align:center;font:400 .8rem var(--sans);color:var(--mute);max-width:520px;margin:.3rem auto 0}
+.qaoafig .bar-names{display:grid;grid-template-columns:1fr 1fr;gap:40px;text-align:center;font:400 .8rem var(--sans);color:var(--mute);max-width:520px;margin:.3rem auto 0}
 .qaoafig .verdict{text-align:center;font-weight:700;font-size:.95rem;color:var(--white);margin:.55rem 0 .2rem;min-height:1.5em}
-.qaoafig:has(.bars) .caption{font-size:.8rem;line-height:1.5;color:var(--mute);margin:.4rem 0 0}
-.qaoafig:has(.bars) .note{font-size:.7rem;line-height:1.5;color:var(--mute);margin:.25rem 0 0}
+.qaoafig:has(.bars) .caption{font-size:.9rem;line-height:1.5;color:var(--mute);margin:.4rem 0 0}
+.qaoafig:has(.bars) .note{font-size:.78rem;line-height:1.5;color:var(--mute);margin:.25rem 0 0}
+.qaoafig:has(.bars) .fig-label,.qaoafig:has(.bars) input[type=range],.qaoafig:has(.bars) .ticks,.qaoafig:has(.bars) .verdict,.qaoafig:has(.bars) .caption,.qaoafig:has(.bars) .note{max-width:640px;margin-left:auto;margin-right:auto}
+.qaoafig:has(.bars) input[type=range]{display:block}
 @media(max-width:640px){.qaoafig{padding:1rem .9rem .9rem}.qaoafig:has(.bars){padding:.8rem .8rem .7rem}.qaoafig .bars{height:110px;gap:32px}.qaoafig .bar-names{gap:32px}.qaoafig .bar{max-width:72px}}
 .projtag{display:inline-block;font:600 .78rem var(--mono);color:#22D3EE;border:1px solid rgba(34,211,238,.45);padding:.18rem .55rem;margin:0 0 .8rem}
 </style>
